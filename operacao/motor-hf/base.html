@@ -51,14 +51,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg0)}
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
 {{SCENES}}
-<div id="vig" class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="5"></div>
-<div id="grain" class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="6"></div>
+<div id="vig" data-layout-ignore class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="5"></div>
+<div id="grain" data-layout-ignore class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="6"></div>
 <div id="frame" class="clip" data-start="0" data-duration="{{PROG}}" data-track-index="7">
   <div id="brandtop">IMPÉRIO DE IDEIAS</div>
   <div id="prog"><div id="progfill"></div></div>
 </div>
 {{CHAPTERS}}
-<div id="capband" class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="4"></div>
+<div id="capband" data-layout-ignore class="clip" data-start="0" data-duration="{{TOTAL}}" data-track-index="4"></div>
 {{CAPTIONS}}
 </div>
 <script>
