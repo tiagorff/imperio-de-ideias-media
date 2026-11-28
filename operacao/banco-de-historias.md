@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 27/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 28/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -27,7 +27,7 @@ Atualizado em 27/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 6 | Elizabeth Magie e o jogo que virou o Monopoly | EUA, 1904–1935 | H | O jogo foi criado para criticar monopólios | 8,4 | A verificar | IDEIA (29/11) |
 | 7 | Madam C. J. Walker, pioneira entre as milionárias self-made | EUA, 1905–1919 | A | Filha de ex-escravizados que criou um império de cosméticos | 8,4 | A verificar | IDEIA (01/12) |
 | 8 | Silvio Santos: de camelô no Rio a dono de rede de TV | Brasil, 1940s– | A, I | A voz que vendia na rua | 8,7 | A verificar | IDEIA (03/12) |
-| 9 | Blockbuster recusa comprar a Netflix | EUA, 2000 | J, C | A reunião em que riram da Netflix | 8,4 | A verificar | IDEIA (28/11) |
+| 9 | Blockbuster recusa comprar a Netflix | EUA, 2000 | J, C | A reunião em que riram da Netflix | 8,5 | Alta | AGENDADO 28/11 17h (EP06, Buffer IG + TikTok) |
 | 10 | Nokia: de fábrica de papel a rainha dos celulares — e a queda | Finlândia, 1865–2013 | D, C | Papel, borracha, cabos, celulares | 8,6 | A verificar | IDEIA (02/12) |
 | 11 | Coca-Cola: Asa Candler compra a fórmula por uma pechincha | EUA, 1888–1891 | J, D | A compra mais barata da história do refrigerante | 8,3 | A verificar | IDEIA (13/12) |
 | 12 | Havaianas: da sandália popular ao ícone da moda | Brasil, 1962–1990s | D, I | O "chinelo de pobre" que virou desejo graças a um truque dos surfistas | 8,6 | Alta | AGENDADO 25/11 17h (EP03, Buffer IG + TikTok) |
@@ -97,6 +97,15 @@ Temas adicionais do calendário (fora do banco original): Fordlândia (30/11), A
 - **Fontes:** Agência Senado (2023), Revista CLIO/UFPE (Martins & Gambi, 2024), Capital Aberto (2013 e 2015), Revista Pesquisa FAPESP (2005), Diário do Rio (2023), Toda Matéria. Detalhes em `fontes.md`.
 - **Decisões de integridade:** fora do roteiro a "fortuna maior que o orçamento do Império" (115 × 97 mil contos — fonte única, sem referência) e a quitação de todos os credores (não confirmada em 2 fontes). Não se afirma que o governo derrubou Mauá: a recusa foi do Banco do Brasil e as causas são debatidas (registrado na legenda). Clímax ficou em 74% (acima da faixa ideal de 60–70%).
 - **Notas técnicas:** Scribe ligado ao nó de fala (custo 0); filtro de tags descarta "mais" de "[suspense, mais devagar]" por tempo. Render em 4 segmentos paralelos (~3 min), CRF 21, 27,6 MB, −14,7 LUFS, música ~20 dB abaixo da voz. O clone do repositório estava em HEAD destacado: push com `git push origin HEAD:main`. O link raw de `main` levou ~1 min para sair do 404 (cache do CDN).
+
+## Ficha do EP06 — Blockbuster x Netflix
+
+- **Status:** AGENDADO para 28/11/2026 às 17h00 via Buffer — Instagram Reel (post 6b0b0a06780256f78993f50c) e TikTok (post 6b0b0a076bfa567b213c85a3), capa = quadro aos 1,5 s (`thumbnailOffset` 1500). Arquivos: `episodios/2026-11-28_blockbuster-netflix/` (video.mp4, capa.jpg, legenda.txt, fontes.md, producao/cenas_hf.py, hf/index.html, trilha.py, timing.json, words.json, narracao.mp3). Commit 3fbde16. **Primeiro episódio no motor HyperFrames.**
+- **Âncora de marca:** "A Blockbuster teve a chance de comprar a Netflix. E recusou." (Blockbuster na 2ª palavra, Netflix na 9ª); BLOCKBUSTER + "PODIA TER COMPRADO A" + NETFLIX + cartão "PREÇO PEDIDO" tarjado na tela desde o 1º quadro.
+- **Roteiro (153 palavras, 14 falas, voz 56,4 s sem aceleração → vídeo 58,3 s):** gancho → loop aberto "o preço parece piada" (cartão com tarja) → set. 2000, Hastings e Randolph voam para Dallas → DVD pelo correio, prejuízo → a rainha das locadoras → proposta (Netflix online, Blockbuster lojas) → o advogado pergunta o preço → re-gancho "E aqui a história vira" → clímax (51%): US$ 50 milhões (tarja revelada + contador) → segundo Randolph, Antioco se segurava para não rir → recusa, "nicho" → 2004 mais de 9 mil lojas; 2010 recuperação judicial → hoje uma loja (Bend, Oregon) × Netflix com 200+ milhões de assinantes → "Quem ri da ideia pequena pode rir do próprio fim." + "Você apostaria na Netflix?".
+- **Fontes:** Inc. (2019, trecho do livro de Randolph), Newsweek fact check (2021), Fortune (2023), TodayIFoundOut (2022), CNN Money (23/09/2010), Law360, Oregon Encyclopedia, Chicago Sun-Times. Detalhes em `fontes.md`.
+- **Decisões de integridade:** a reação de Antioco vem "segundo Randolph" e a contestação de Antioco ("nunca houve negociação séria") aparece na tela e na legenda; Chapter 11 = recuperação judicial (não "falência"); prejuízo da Netflix sem número; valor de mercado atual da Netflix omitido (não reconfirmado). O clímax ficou em ~51% (abaixo da faixa ideal de 60–70%).
+- **Notas técnicas:** HyperFrames 0.9.104, `check` sem erros (avisos aceitos: barra/capítulos fora da área segura por desenho; algumas legendas curtas abaixo do tempo de leitura; borda direita do TikTok em legendas longas). Ajuste no motor: `base.html` agora marca vinheta, grão e faixa da legenda com `data-layout-ignore` (sem isso o `check` acusa todo texto como "text_occluded"). Tween de `letterSpacing` é proibido pelo StaticGuard (usar scale). Cartões girados precisam de `data-layout-allow-overlap`. Render "looks" em 3 min 38 s; CRF 21, 10,8 MB, −14,7 LUFS, música ~21 dB abaixo da voz.
 
 ## Notas operacionais
 

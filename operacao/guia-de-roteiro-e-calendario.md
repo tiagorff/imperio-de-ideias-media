@@ -62,7 +62,7 @@ Status inicial de todos: IDEIA (fatos "a verificar" até a pesquisa do dia). Gan
 | 25/11 qua | Havaianas: da sandália simples ao ícone — **AGENDADO** 17h (EP03; Buffer IG 6b0713d9db153417ca0ff640, TikTok 6b0713dbade17749debfff65) | D, I | A Havaianas do seu pé já foi chamada de chinelo de pobre. (loop: o truque que nem foi da marca = surfistas virando a sola) |
 | 26/11 qui | Nintendo antes do videogame — **AGENDADO** 17h (EP04; Buffer IG 6b0865b5d3b9c1cd667cc442, TikTok 6b0865bfdba28007e9f3695b) | D | Antes do Mario, a Nintendo vendia baralho. E errou feio tentando mudar. (loop: quem salvou = Gunpei Yokoi, o homem da manutenção) |
 | 27/11 sex | Barão de Mauá e o Banco do Brasil — **PUBLICADO** (EP05; Buffer IG 6b09b884f34d25de1e2f2b4e, TikTok 6b09b885f34d25de1e2f2bc5) | G, I | O Banco do Brasil nasceu, em parte, do banco de um só homem. E esse homem quebrou. (loop: quem negou o socorro = o próprio Banco do Brasil) |
-| 28/11 sáb | Blockbuster recusa a Netflix | J, C | A Blockbuster podia ter comprado a Netflix. Riram da proposta. |
+| 28/11 sáb | Blockbuster recusa a Netflix — **AGENDADO** 17h (EP06; Buffer IG 6b0b0a06780256f78993f50c, TikTok 6b0b0a076bfa567b213c85a3; motor HyperFrames) | J, C | A Blockbuster teve a chance de comprar a Netflix. E recusou. (loop: o preço tarjado = US$ 50 milhões) |
 | 29/11 dom | Elizabeth Magie e o Monopoly | H | O Banco Imobiliário/Monopoly, jogo sobre ficar rico, foi criado para criticar quem fica rico. |
 | 30/11 seg | Fordlândia: a cidade de Ford na Amazônia | C, I | A Ford construiu uma cidade americana no meio da Amazônia. Não deu certo. |
 | 01/12 ter | Madam C. J. Walker | A | Filha de ex-escravizados, ela virou uma das primeiras milionárias self-made dos EUA. |
