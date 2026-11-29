@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Bebas";src:url(assets/fonts/BebasNeue-Regular.ttf)}
+@font-face{font-family:"MontSB";src:url(assets/fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:"MontMD";src:url(assets/fonts/Montserrat-Medium.ttf)}
+@font-face{font-family:"MontXB";src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+/* Tokens do estilo premium aprovado (Império de Ideias) */
+:root{
+  --bg0:#07090F; --bg1:#0E1320; --gold:#FBBF24; --orange:#FF6B35; --ink:#F9FAFB; --blue:#3B82F6;
+  --mut:#9CA3AF; --line:#263042; --paper:#ECE6D8; --paper2:#DED6C4; --pink:#1B1F27;
+  /* área segura comum a Reels/TikTok/Shorts em 1080x1920: y 288–1248, x 120–888 (trilho de ações à direita) */
+  --safe-top:288px; --safe-bottom:1248px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg0)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg0);font-family:"MontSB"}
+.scene{position:absolute;inset:0}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 50%,var(--bg0) 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#16233A 1px,transparent 1px),linear-gradient(90deg,#16233A 1px,transparent 1px);background-size:60px 60px;opacity:.45}
+.abs{position:absolute;left:120px;width:768px;text-align:center} /* coluna segura: x 120–888 */
+.bebas{font-family:"Bebas";line-height:.95;letter-spacing:.04em}
+.kicker{font-family:"MontSB";font-size:26px;letter-spacing:6px;color:var(--gold)}
+.gold{color:var(--gold)} .orange{color:var(--orange)} .ink{color:var(--ink)} .mut{color:var(--mut)}
+.shadow{text-shadow:0 4px 18px rgba(0,0,0,.6)}
+/* cartão de documento (papel) com tarja */
+.card{position:absolute;background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--pink)}
+.card .meta{font-family:"MontSB";font-size:21px;letter-spacing:3px;color:#6B6455}
+.card hr{border:0;border-top:2px solid #B8AE98;margin:14px 0 18px}
+.redact{position:absolute;background:#0B0D12;border-radius:4px;transform-origin:right center}
+/* moldura fixa */
+#grain{position:absolute;inset:-300px;background:url(assets/grain.png);opacity:.09;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+#brandtop{position:absolute;top:178px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:rgba(249,250,251,.6)}
+#prog{position:absolute;top:236px;left:80px;width:920px;height:4px;border-radius:2px;background:rgba(249,250,251,.16)}
+#progfill{position:absolute;inset:0;background:var(--gold);border-radius:2px;transform-origin:left center}
+.chap{position:absolute;top:266px;left:80px;width:920px;font-size:24px;letter-spacing:5px}
+.chap .cn{color:var(--gold)} .chap .cy{position:absolute;right:0;color:var(--mut)}
+/* legendas: base da área segura, sem caixa, palavra-chave dourada */
+#capband{position:absolute;left:0;top:1080px;width:1080px;height:260px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,0))}
+.cap{position:absolute;top:1140px;left:120px;width:768px;text-align:center;font-family:"MontSB";font-size:56px;line-height:1.15;color:var(--ink);text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.cap .k{color:var(--gold)}
+.cap .w{display:inline-block}
+
+.line *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stamp{position:absolute;border:8px solid var(--ink);border-radius:10px;color:var(--ink);font-family:Bebas;font-size:100px;letter-spacing:6px;padding:0 26px;line-height:1.05;white-space:nowrap}
+.stamp.o{border-color:var(--orange);color:var(--orange)}
+.col{position:absolute;width:360px;text-align:center}
+.lt,.wd{display:inline-block;white-space:pre}
+.wd{margin:0 .12em}
+.card .meta{font-size:28px;letter-spacing:2px}
+.foot{position:absolute;left:120px;width:768px;text-align:center;font-family:MontMD;font-size:28px;color:#C9CED6;letter-spacing:1px}
+.lbl{position:absolute;font-family:Bebas;letter-spacing:3px;color:#C9CED6;text-align:center}
+.bar{position:absolute;bottom:0;width:56px;border-radius:6px 6px 0 0;transform-origin:bottom center}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="59.320" data-width="1080" data-height="1920">
+<div id="s1" class="clip scene" data-start="0.000" data-duration="5.140" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0F1420 50%,#07090F)"></div><div class="grid" style="opacity:.25"></div>
+<div id="h-m" class="abs bebas gold shadow" style="top:318px;font-size:196px">MONOPOLY</div>
+<div id="h-1" class="abs bebas ink shadow" style="top:524px;font-size:84px;line-height:1">O JOGO DE FICAR RICO</div>
+<div id="h-2" class="abs bebas ink shadow" style="top:616px;font-size:64px;line-height:1">NASCEU CONTRA OS MONOPÓLIOS</div>
+<div style="position:absolute;left:170px;top:740px;width:668px;rotate:-3deg">
+  <div id="h-tag" style="background:#0B0D12;border:5px solid var(--ink);border-radius:10px;padding:20px 30px 16px;text-align:center">
+    <div style="font-family:MontXB;font-size:30px;letter-spacing:3px;color:var(--ink)">A INVENTORA RECEBEU</div>
+    <div style="position:relative;height:92px;margin-top:8px"><div class="redact" style="left:60px;top:4px;width:480px;height:84px;background:#2A303B"></div></div>
+  </div>
+</div></div>
+<div id="s2" class="clip scene" data-start="5.140" data-duration="3.800" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#12141C 50%,#07090F)"></div>
+<div id="t-1" class="abs bebas ink shadow" style="top:330px;font-size:92px">A INVENTORA FICOU</div>
+<div id="t-2" class="abs bebas gold shadow" style="top:420px;font-size:92px">SEM CRÉDITO</div>
+<div style="position:absolute;left:150px;top:560px;width:708px;rotate:-1.5deg"><div id="t-card" data-layout-allow-overlap class="card" style="position:relative;height:430px;padding:30px 40px">
+  <div class="meta">TÍTULO DE PROPRIEDADE</div><hr>
+  <div class="bebas" style="font-size:84px;text-align:center;letter-spacing:6px">MONOPOLY</div>
+  <div style="font-family:MontXB;font-size:30px;margin-top:16px">QUANTO A INVENTORA RECEBEU:</div>
+  <div style="position:relative;height:104px;margin-top:14px"><div id="t-val" class="bebas" style="font-size:74px;position:absolute;top:14px;white-space:nowrap">US$ 500 · SEM ROYALTIES</div>
+  <div id="t-bar" class="redact" style="left:-6px;top:-8px;width:636px;height:116px"></div></div>
+  <div id="t-note" class="meta" style="position:absolute;right:40px;bottom:18px">CONFIDENCIAL ATÉ A VIRADA</div>
+</div></div></div>
+<div id="s3" class="clip scene" data-start="8.940" data-duration="3.960" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0B1A2E 50%,#07090F)"></div><div class="grid"></div>
+<div id="l-y" class="abs bebas ink" style="top:322px;font-size:84px;color:#C9CED6">VIRADA DO SÉCULO XX</div>
+<div id="l-n" class="abs bebas gold shadow" style="top:410px;font-size:170px"><span class="lt">L</span><span class="lt">I</span><span class="lt">Z</span><span class="lt">Z</span><span class="lt">I</span><span class="lt">E</span><span class="lt"> </span><span class="lt">M</span><span class="lt">A</span><span class="lt">G</span><span class="lt">I</span><span class="lt">E</span></div>
+<svg id="l-tw" class="line" viewBox="-300 -170 600 340" width="560" style="position:absolute;left:224px;top:610px;overflow:visible" stroke="#F9FAFB" stroke-width="4">
+ <path pathLength="1" d="M-170,-150 L170,-150 L170,-60 L-170,-60 Z"/><path pathLength="1" d="M-120,-120 L120,-120 M-120,-95 L60,-95"/>
+ <path pathLength="1" d="M-260,-40 L260,-40 L290,150 L-290,150 Z"/>
+ <circle pathLength="1" cx="-180" cy="20" r="18"/><circle pathLength="1" cx="-120" cy="20" r="18"/><circle pathLength="1" cx="-60" cy="20" r="18"/><circle pathLength="1" cx="0" cy="20" r="18"/><circle pathLength="1" cx="60" cy="20" r="18"/><circle pathLength="1" cx="120" cy="20" r="18"/><circle pathLength="1" cx="180" cy="20" r="18"/>
+ <circle pathLength="1" cx="-150" cy="75" r="18"/><circle pathLength="1" cx="-90" cy="75" r="18"/><circle pathLength="1" cx="-30" cy="75" r="18"/><circle pathLength="1" cx="30" cy="75" r="18"/><circle pathLength="1" cx="90" cy="75" r="18"/><circle pathLength="1" cx="150" cy="75" r="18"/>
+ <path pathLength="1" d="M-120,120 L120,120"/></svg>
+<div id="l-j" class="abs bebas ink" style="top:985px;font-size:72px">DATILÓGRAFA · WASHINGTON</div></div>
+<div id="s4" class="clip scene" data-start="12.900" data-duration="4.280" data-track-index="1" style=""><div class="bg"></div>
+<div id="g-n" class="abs bebas ink shadow" style="top:322px;font-size:120px"><span class="lt">H</span><span class="lt">E</span><span class="lt">N</span><span class="lt">R</span><span class="lt">Y</span><span class="lt"> </span><span class="lt">G</span><span class="lt">E</span><span class="lt">O</span><span class="lt">R</span><span class="lt">G</span><span class="lt">E</span></div>
+<div id="g-s" class="abs" style="top:460px;font-family:MontMD;font-size:32px;color:#C9CED6">economista americano, 1839–1897</div>
+<div id="g-grid" style="position:absolute;left:170px;top:540px;width:740px;height:360px"><div class="lot" style="position:absolute;left:0px;top:0px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:124px;top:0px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:248px;top:0px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:372px;top:0px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:496px;top:0px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:620px;top:0px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:0px;top:92px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:124px;top:92px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:248px;top:92px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:372px;top:92px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:496px;top:92px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:620px;top:92px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:0px;top:184px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:124px;top:184px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:248px;top:184px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:372px;top:184px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:496px;top:184px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:620px;top:184px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:0px;top:276px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:124px;top:276px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:248px;top:276px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:372px;top:276px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:496px;top:276px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div><div class="lot" style="position:absolute;left:620px;top:276px;width:112px;height:80px;border:3px solid #3B82F6;border-radius:6px"></div></div>
+<div id="g-t" class="abs bebas ink" style="top:930px;font-size:84px">TERRA CONCENTRADA EMPOBRECE <span class="gold">TODO MUNDO</span></div></div>
+<div id="s5" class="clip scene" data-start="17.180" data-duration="4.200" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#14110A 50%,#07090F)"></div>
+<div id="p-y" class="abs bebas gold shadow" style="top:316px;font-size:190px"><span id="p-c">1890</span></div>
+<div style="position:absolute;left:150px;top:540px;width:708px;rotate:1.5deg"><div id="p-card" class="card" style="position:relative;padding:32px 42px 30px">
+ <div class="meta">PATENTE DOS EUA Nº 748.626 · 5 JAN. 1904</div><hr>
+ <div class="bebas" style="font-size:96px;line-height:1">THE LANDLORD’S GAME</div>
+ <div style="font-family:MontXB;font-size:34px;margin-top:14px;color:#1B1F27">“O Jogo do Proprietário”</div>
+ <div class="meta" style="margin-top:22px">INVENTORA: LIZZIE J. MAGIE</div></div></div></div>
+<div id="s6" class="clip scene" data-start="21.380" data-duration="3.133" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0B1A2E 50%,#07090F)"></div><div class="grid" style="opacity:.3"></div>
+<svg id="b-svg" class="line" viewBox="-4 -4 608 608" width="640" style="position:absolute;left:220px;top:320px;overflow:visible" stroke="#3B82F6" stroke-width="3"><rect pathLength="1" x="0" y="0" width="600" height="600" rx="6"/><rect pathLength="1" x="90" y="90" width="420" height="420"/><path pathLength="1" d="M136.7,0 L136.7,90 M136.7,510 L136.7,600 M0,136.7 L90,136.7 M510,136.7 L600,136.7"/><path pathLength="1" d="M183.3,0 L183.3,90 M183.3,510 L183.3,600 M0,183.3 L90,183.3 M510,183.3 L600,183.3"/><path pathLength="1" d="M230.0,0 L230.0,90 M230.0,510 L230.0,600 M0,230.0 L90,230.0 M510,230.0 L600,230.0"/><path pathLength="1" d="M276.7,0 L276.7,90 M276.7,510 L276.7,600 M0,276.7 L90,276.7 M510,276.7 L600,276.7"/><path pathLength="1" d="M323.3,0 L323.3,90 M323.3,510 L323.3,600 M0,323.3 L90,323.3 M510,323.3 L600,323.3"/><path pathLength="1" d="M370.0,0 L370.0,90 M370.0,510 L370.0,600 M0,370.0 L90,370.0 M510,370.0 L600,370.0"/><path pathLength="1" d="M416.7,0 L416.7,90 M416.7,510 L416.7,600 M0,416.7 L90,416.7 M510,416.7 L600,416.7"/><path pathLength="1" d="M463.3,0 L463.3,90 M463.3,510 L463.3,600 M0,463.3 L90,463.3 M510,463.3 L600,463.3"/></svg>
+<div id="b-r" class="lbl" style="left:330px;top:460px;width:420px;font-size:64px">ALUGUÉIS</div>
+<div id="b-f" class="lbl" style="left:330px;top:560px;width:420px;font-size:64px">FERROVIAS</div>
+<div style="position:absolute;left:250px;top:790px;rotate:-6deg"><div id="b-j" class="stamp" style="font-size:72px;border-color:#FBBF24;color:#FBBF24;background:#0B0D12">VÁ PARA A CADEIA</div></div>
+<div id="b-k" class="foot" style="top:1000px">Casas do tabuleiro descritas na patente de 1904</div></div>
+<div id="s7" class="clip scene" data-start="24.513" data-duration="5.587" data-track-index="1" style=""><div class="bg"></div>
+<div id="r-t" class="abs bebas ink shadow" style="top:322px;font-size:120px">DUAS <span class="gold">REGRAS</span></div>
+<svg id="r-ln" class="line" viewBox="0 0 10 600" width="10" style="position:absolute;left:499px;top:470px;overflow:visible" stroke="#374151" stroke-width="4"><path pathLength="1" d="M5,0 L5,600"/></svg>
+<div id="r-a" class="col" style="left:120px;top:480px"><div class="bebas ink" style="font-size:58px">PROSPERIDADE</div><div style="position:relative;height:330px;width:340px;margin:14px auto 0"><div class="bar lb" style="left:20px;height:200px;background:#3B82F6"></div><div class="bar lb" style="left:96px;height:200px;background:#3B82F6"></div><div class="bar lb" style="left:172px;height:200px;background:#3B82F6"></div><div class="bar lb" style="left:248px;height:200px;background:#3B82F6"></div></div><div class="bebas ink" style="font-size:52px;margin-top:16px">TODOS PROSPERAM</div></div>
+<div id="r-b" class="col" style="left:530px;top:480px"><div class="bebas ink" style="font-size:58px">MONOPÓLIO</div><div style="position:relative;height:330px;width:340px;margin:14px auto 0"><div class="bar rb0" style="left:20px;height:200px;background:#6B7280"></div><div class="bar rb1" style="left:96px;height:200px;background:#6B7280"></div><div class="bar rb2" style="left:172px;height:200px;background:#6B7280"></div><div class="bar rb3" style="left:248px;height:200px;background:#6B7280"></div></div><div class="bebas ink" style="font-size:52px;margin-top:16px">UM ESMAGA OS DEMAIS</div></div></div>
+<div id="s8" class="clip scene" data-start="30.100" data-duration="2.514" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#14110A 50%,#07090F)"></div>
+<div style="position:absolute;left:150px;top:360px;rotate:-6deg"><svg id="cp0" class="line" viewBox="-4 -4 608 608" width="300" style="position:absolute;left:0px;top:0px;overflow:visible" stroke="#D6B98C" stroke-width="3"><rect pathLength="1" x="0" y="0" width="600" height="600" rx="6"/><rect pathLength="1" x="90" y="90" width="420" height="420"/><path pathLength="1" d="M136.7,0 L136.7,90 M136.7,510 L136.7,600 M0,136.7 L90,136.7 M510,136.7 L600,136.7"/><path pathLength="1" d="M183.3,0 L183.3,90 M183.3,510 L183.3,600 M0,183.3 L90,183.3 M510,183.3 L600,183.3"/><path pathLength="1" d="M230.0,0 L230.0,90 M230.0,510 L230.0,600 M0,230.0 L90,230.0 M510,230.0 L600,230.0"/><path pathLength="1" d="M276.7,0 L276.7,90 M276.7,510 L276.7,600 M0,276.7 L90,276.7 M510,276.7 L600,276.7"/><path pathLength="1" d="M323.3,0 L323.3,90 M323.3,510 L323.3,600 M0,323.3 L90,323.3 M510,323.3 L600,323.3"/><path pathLength="1" d="M370.0,0 L370.0,90 M370.0,510 L370.0,600 M0,370.0 L90,370.0 M510,370.0 L600,370.0"/><path pathLength="1" d="M416.7,0 L416.7,90 M416.7,510 L416.7,600 M0,416.7 L90,416.7 M510,416.7 L600,416.7"/><path pathLength="1" d="M463.3,0 L463.3,90 M463.3,510 L463.3,600 M0,463.3 L90,463.3 M510,463.3 L600,463.3"/></svg></div><div style="position:absolute;left:560px;top:340px;rotate:5deg"><svg id="cp1" class="line" viewBox="-4 -4 608 608" width="300" style="position:absolute;left:0px;top:0px;overflow:visible" stroke="#D6B98C" stroke-width="3"><rect pathLength="1" x="0" y="0" width="600" height="600" rx="6"/><rect pathLength="1" x="90" y="90" width="420" height="420"/><path pathLength="1" d="M136.7,0 L136.7,90 M136.7,510 L136.7,600 M0,136.7 L90,136.7 M510,136.7 L600,136.7"/><path pathLength="1" d="M183.3,0 L183.3,90 M183.3,510 L183.3,600 M0,183.3 L90,183.3 M510,183.3 L600,183.3"/><path pathLength="1" d="M230.0,0 L230.0,90 M230.0,510 L230.0,600 M0,230.0 L90,230.0 M510,230.0 L600,230.0"/><path pathLength="1" d="M276.7,0 L276.7,90 M276.7,510 L276.7,600 M0,276.7 L90,276.7 M510,276.7 L600,276.7"/><path pathLength="1" d="M323.3,0 L323.3,90 M323.3,510 L323.3,600 M0,323.3 L90,323.3 M510,323.3 L600,323.3"/><path pathLength="1" d="M370.0,0 L370.0,90 M370.0,510 L370.0,600 M0,370.0 L90,370.0 M510,370.0 L600,370.0"/><path pathLength="1" d="M416.7,0 L416.7,90 M416.7,510 L416.7,600 M0,416.7 L90,416.7 M510,416.7 L600,416.7"/><path pathLength="1" d="M463.3,0 L463.3,90 M463.3,510 L463.3,600 M0,463.3 L90,463.3 M510,463.3 L600,463.3"/></svg></div><div style="position:absolute;left:330px;top:540px;rotate:2deg"><svg id="cp2" class="line" viewBox="-4 -4 608 608" width="300" style="position:absolute;left:0px;top:0px;overflow:visible" stroke="#D6B98C" stroke-width="3"><rect pathLength="1" x="0" y="0" width="600" height="600" rx="6"/><rect pathLength="1" x="90" y="90" width="420" height="420"/><path pathLength="1" d="M136.7,0 L136.7,90 M136.7,510 L136.7,600 M0,136.7 L90,136.7 M510,136.7 L600,136.7"/><path pathLength="1" d="M183.3,0 L183.3,90 M183.3,510 L183.3,600 M0,183.3 L90,183.3 M510,183.3 L600,183.3"/><path pathLength="1" d="M230.0,0 L230.0,90 M230.0,510 L230.0,600 M0,230.0 L90,230.0 M510,230.0 L600,230.0"/><path pathLength="1" d="M276.7,0 L276.7,90 M276.7,510 L276.7,600 M0,276.7 L90,276.7 M510,276.7 L600,276.7"/><path pathLength="1" d="M323.3,0 L323.3,90 M323.3,510 L323.3,600 M0,323.3 L90,323.3 M510,323.3 L600,323.3"/><path pathLength="1" d="M370.0,0 L370.0,90 M370.0,510 L370.0,600 M0,370.0 L90,370.0 M510,370.0 L600,370.0"/><path pathLength="1" d="M416.7,0 L416.7,90 M416.7,510 L416.7,600 M0,416.7 L90,416.7 M510,416.7 L600,416.7"/><path pathLength="1" d="M463.3,0 L463.3,90 M463.3,510 L463.3,600 M0,463.3 L90,463.3 M510,463.3 L600,463.3"/></svg></div><div style="position:absolute;left:130px;top:720px;rotate:7deg"><svg id="cp3" class="line" viewBox="-4 -4 608 608" width="300" style="position:absolute;left:0px;top:0px;overflow:visible" stroke="#D6B98C" stroke-width="3"><rect pathLength="1" x="0" y="0" width="600" height="600" rx="6"/><rect pathLength="1" x="90" y="90" width="420" height="420"/><path pathLength="1" d="M136.7,0 L136.7,90 M136.7,510 L136.7,600 M0,136.7 L90,136.7 M510,136.7 L600,136.7"/><path pathLength="1" d="M183.3,0 L183.3,90 M183.3,510 L183.3,600 M0,183.3 L90,183.3 M510,183.3 L600,183.3"/><path pathLength="1" d="M230.0,0 L230.0,90 M230.0,510 L230.0,600 M0,230.0 L90,230.0 M510,230.0 L600,230.0"/><path pathLength="1" d="M276.7,0 L276.7,90 M276.7,510 L276.7,600 M0,276.7 L90,276.7 M510,276.7 L600,276.7"/><path pathLength="1" d="M323.3,0 L323.3,90 M323.3,510 L323.3,600 M0,323.3 L90,323.3 M510,323.3 L600,323.3"/><path pathLength="1" d="M370.0,0 L370.0,90 M370.0,510 L370.0,600 M0,370.0 L90,370.0 M510,370.0 L600,370.0"/><path pathLength="1" d="M416.7,0 L416.7,90 M416.7,510 L416.7,600 M0,416.7 L90,416.7 M510,416.7 L600,416.7"/><path pathLength="1" d="M463.3,0 L463.3,90 M463.3,510 L463.3,600 M0,463.3 L90,463.3 M510,463.3 L600,463.3"/></svg></div><div style="position:absolute;left:590px;top:700px;rotate:-4deg"><svg id="cp4" class="line" viewBox="-4 -4 608 608" width="300" style="position:absolute;left:0px;top:0px;overflow:visible" stroke="#D6B98C" stroke-width="3"><rect pathLength="1" x="0" y="0" width="600" height="600" rx="6"/><rect pathLength="1" x="90" y="90" width="420" height="420"/><path pathLength="1" d="M136.7,0 L136.7,90 M136.7,510 L136.7,600 M0,136.7 L90,136.7 M510,136.7 L600,136.7"/><path pathLength="1" d="M183.3,0 L183.3,90 M183.3,510 L183.3,600 M0,183.3 L90,183.3 M510,183.3 L600,183.3"/><path pathLength="1" d="M230.0,0 L230.0,90 M230.0,510 L230.0,600 M0,230.0 L90,230.0 M510,230.0 L600,230.0"/><path pathLength="1" d="M276.7,0 L276.7,90 M276.7,510 L276.7,600 M0,276.7 L90,276.7 M510,276.7 L600,276.7"/><path pathLength="1" d="M323.3,0 L323.3,90 M323.3,510 L323.3,600 M0,323.3 L90,323.3 M510,323.3 L600,323.3"/><path pathLength="1" d="M370.0,0 L370.0,90 M370.0,510 L370.0,600 M0,370.0 L90,370.0 M510,370.0 L600,370.0"/><path pathLength="1" d="M416.7,0 L416.7,90 M416.7,510 L416.7,600 M0,416.7 L90,416.7 M510,416.7 L600,416.7"/><path pathLength="1" d="M463.3,0 L463.3,90 M463.3,510 L463.3,600 M0,463.3 L90,463.3 M510,463.3 L600,463.3"/></svg></div>
+<div id="c-t" class="abs bebas ink shadow" style="top:1010px;font-size:96px">CÓPIAS <span class="gold">FEITAS À MÃO</span></div></div>
+<div id="s9" class="clip scene" data-start="32.614" data-duration="2.006" data-track-index="1" style=""><div id="w-bg" class="bg" style="background:#030407"></div>
+<div id="w-1" class="abs bebas ink" style="top:560px;font-size:110px">E AQUI A HISTÓRIA</div>
+<div id="w-2" class="abs bebas orange shadow" style="top:680px;font-size:230px">VIRA</div></div>
+<div id="s10" class="clip scene" data-start="34.620" data-duration="4.680" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#151018 50%,#07090F)"></div>
+<div id="d-y" class="abs bebas ink" style="top:320px;font-size:150px">1935</div>
+<div id="d-n" class="abs bebas gold shadow" style="top:490px;font-size:110px"><span class="lt">C</span><span class="lt">H</span><span class="lt">A</span><span class="lt">R</span><span class="lt">L</span><span class="lt">E</span><span class="lt">S</span><span class="lt"> </span><span class="lt">D</span><span class="lt">A</span><span class="lt">R</span><span class="lt">R</span><span class="lt">O</span><span class="lt">W</span></div>
+<svg id="d-ar" class="line" viewBox="0 0 40 120" width="40" style="position:absolute;left:484px;top:620px;overflow:visible" stroke="#C9CED6" stroke-width="4"><path pathLength="1" d="M20,0 L20,110 M4,92 L20,112 L36,92"/></svg>
+<div id="d-p" class="abs bebas ink" style="top:750px;font-size:110px">PARKER BROTHERS</div>
+<div style="position:absolute;left:300px;top:885px;rotate:-5deg"><div id="d-st" class="stamp" style="font-size:84px">“O INVENTOR”</div></div></div>
+<div id="s11" class="clip scene" data-start="39.300" data-duration="4.880" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#1A120A 50%,#07090F)"></div>
+<div id="z-1" class="abs bebas ink shadow" style="top:322px;font-size:96px">E LIZZIE?</div>
+<div style="position:absolute;left:150px;top:440px;width:708px;rotate:-1.5deg"><div id="z-card" data-layout-allow-overlap class="card" style="position:relative;height:430px;padding:30px 40px">
+  <div class="meta">TÍTULO DE PROPRIEDADE</div><hr>
+  <div class="bebas" style="font-size:84px;text-align:center;letter-spacing:6px">MONOPOLY</div>
+  <div style="font-family:MontXB;font-size:30px;margin-top:16px">QUANTO A INVENTORA RECEBEU:</div>
+  <div style="position:relative;height:104px;margin-top:14px"><div id="z-val" class="bebas" style="font-size:74px;position:absolute;top:14px;white-space:nowrap">US$ 500 · SEM ROYALTIES</div>
+  <div id="z-bar" class="redact" style="left:-6px;top:-8px;width:636px;height:116px"></div></div>
+  <div id="z-note" class="meta" style="position:absolute;right:40px;bottom:18px">REVELADO</div>
+</div></div>
+<div id="z-n" class="abs bebas gold shadow" style="top:900px;font-size:170px">US$ <span id="z-c">0</span></div></div>
+<div id="s12" class="clip scene" data-start="44.180" data-duration="3.600" data-track-index="1" style=""><div class="bg"></div>
+<svg id="x-ln" class="line" viewBox="0 0 10 600" width="10" style="position:absolute;left:499px;top:340px;overflow:visible" stroke="#374151" stroke-width="4"><path pathLength="1" d="M5,0 L5,600"/></svg>
+<div id="x-a" class="col" style="left:120px;top:380px"><div class="bebas ink" style="font-size:84px">DARROW</div><div class="bebas gold shadow" style="font-size:118px;margin-top:20px;line-height:1">MILIO-<br>NÁRIO</div><div class="foot" style="position:relative;left:0;width:360px;margin-top:20px">royalties da Parker</div></div>
+<div id="x-b" class="col" style="left:530px;top:380px"><div id="x-bn" class="bebas ink" style="font-size:84px">LIZZIE MAGIE</div><div class="bebas ink" style="font-size:72px;margin-top:20px;line-height:1.05">FORA DA HISTÓRIA OFICIAL</div><div class="foot" style="position:relative;left:0;width:360px;margin-top:20px">US$ 500, uma única vez</div></div>
+<div id="x-f" class="foot" style="top:1010px">Fontes: British Library; Lemelson-MIT</div></div>
+<div id="s13" class="clip scene" data-start="47.780" data-duration="4.350" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0E1320 50%,#07090F)"></div>
+<div id="o-y" class="abs bebas ink" style="top:320px;font-size:150px">ANOS 70</div>
+<div id="o-s" class="abs bebas ink" style="top:480px;font-size:60px">BRIGA NA JUSTIÇA COM A PARKER</div>
+<div style="position:absolute;left:150px;top:580px;width:708px;rotate:-1deg"><div id="o-card" class="card" style="position:relative;padding:28px 42px 26px">
+ <div class="meta">PATENTE DOS EUA Nº 748.626 · 1904</div><hr>
+ <div class="bebas" style="font-size:80px;line-height:1">THE LANDLORD’S GAME</div>
+ <div class="meta" style="margin-top:16px">INVENTORA: LIZZIE J. MAGIE</div></div></div>
+<div id="o-g" class="abs bebas gold shadow" style="top:890px;font-size:76px">PATENTES REENCONTRADAS</div>
+<div id="o-f" class="foot" style="top:1010px">Ralph Anspach, criador do “Anti-Monopoly”, 1973</div></div>
+<div id="s14" class="clip scene" data-start="52.130" data-duration="7.190" data-track-index="1" style=""><div class="bg" style="background:#05060A"></div>
+<div id="f-1" class="abs bebas ink" style="top:330px;font-size:96px;line-height:1"><span class="wd">ELA</span><span class="wd">CRIOU</span><span class="wd">UM</span><span class="wd">JOGO</span><span class="wd">CONTRA</span><span class="wd">O</span><span class="wd">MONOPÓLIO</span></div>
+<div id="f-2" class="abs bebas gold shadow" style="top:660px;font-size:90px">E PERDEU O PRÓPRIO JOGO</div>
+<div id="f-q" class="abs" style="top:900px;font-family:MontXB;font-size:46px;color:var(--ink)">Qual regra você escolheria?</div>
+<div id="f-s" class="abs bebas" style="top:1010px;font-size:44px;letter-spacing:10px;color:#C9CED6">IMPÉRIO DE IDEIAS</div></div>
+<div id="vig" data-layout-ignore class="clip" data-start="0" data-duration="59.320" data-track-index="5"></div>
+<div id="grain" data-layout-ignore class="clip" data-start="0" data-duration="59.320" data-track-index="6"></div>
+<div id="frame" class="clip" data-start="0" data-duration="57.720" data-track-index="7">
+  <div id="brandtop">IMPÉRIO DE IDEIAS</div>
+  <div id="prog"><div id="progfill"></div></div>
+</div>
+<div id="ch0" class="clip chap" data-start="0.000" data-duration="8.890" data-track-index="8" style=""><span class="cn">PRÓLOGO</span><span class="cy">1904 — 1935</span></div>
+<div id="ch1" class="clip chap" data-start="8.890" data-duration="8.240" data-track-index="8" style=""><span class="cn">01  A INVENTORA</span><span class="cy">WASHINGTON · c. 1900</span></div>
+<div id="ch2" class="clip chap" data-start="17.130" data-duration="15.434" data-track-index="8" style=""><span class="cn">02  O JOGO</span><span class="cy">1904</span></div>
+<div id="ch3" class="clip chap" data-start="32.564" data-duration="11.566" data-track-index="8" style=""><span class="cn">03  A VENDA</span><span class="cy">1935</span></div>
+<div id="ch4" class="clip chap" data-start="44.130" data-duration="13.590" data-track-index="8" style=""><span class="cn">04  O DESFECHO</span><span class="cy">1935 — ANOS 70</span></div>
+<div id="capband" data-layout-ignore class="clip" data-start="0" data-duration="59.320" data-track-index="4"></div>
+<div id="c1" class="clip cap" data-start="0.069" data-duration="1.211" data-track-index="9" style=""><span class="w">O</span> <span class="w"><span class="k">Monopoly</span>,</span></div>
+<div id="c2" class="clip cap" data-start="1.280" data-duration="1.840" data-track-index="9" style=""><span class="w">jogo</span> <span class="w">de</span> <span class="w">esmagar</span> <span class="w">rivais,</span></div>
+<div id="c3" class="clip cap" data-start="3.120" data-duration="1.120" data-track-index="9" style=""><span class="w">nasceu</span> <span class="w">para</span> <span class="w">criticar</span></div>
+<div id="c4" class="clip cap" data-start="4.240" data-duration="1.110" data-track-index="9" style=""><span class="w"><span class="k">monopólios</span>.</span></div>
+<div id="c5" class="clip cap" data-start="5.240" data-duration="1.160" data-track-index="9" style=""><span class="w">E</span> <span class="w">a</span> <span class="w">mulher</span> <span class="w">que</span> <span class="w">o</span> <span class="w">inventou</span></div>
+<div id="c6" class="clip cap" data-start="6.400" data-duration="1.240" data-track-index="9" style=""><span class="w">ficou</span> <span class="w"><span class="k">sem</span></span> <span class="w"><span class="k">crédito</span>,</span></div>
+<div id="c7" class="clip cap" data-start="7.640" data-duration="1.470" data-track-index="9" style=""><span class="w">e</span> <span class="w">com</span> <span class="w"><span class="k">quase</span></span> <span class="w"><span class="k">nada</span>.</span></div>
+<div id="c8" class="clip cap" data-start="9.040" data-duration="1.320" data-track-index="9" style=""><span class="w">Virada</span> <span class="w">do</span> <span class="w">século.</span></div>
+<div id="c9" class="clip cap" data-start="10.360" data-duration="1.040" data-track-index="9" style=""><span class="w"><span class="k">Lizzie</span></span> <span class="w"><span class="k">Magie</span>,</span></div>
+<div id="c10" class="clip cap" data-start="11.400" data-duration="1.710" data-track-index="9" style=""><span class="w">datilógrafa</span> <span class="w">em</span> <span class="w">Washington.</span></div>
+<div id="c11" class="clip cap" data-start="13.000" data-duration="1.680" data-track-index="9" style=""><span class="w">Ela</span> <span class="w">segue</span> <span class="w"><span class="k">Henry</span></span> <span class="w"><span class="k">George</span>:</span></div>
+<div id="c12" class="clip cap" data-start="14.680" data-duration="1.000" data-track-index="9" style=""><span class="w">terra</span> <span class="w">concentrada</span></div>
+<div id="c13" class="clip cap" data-start="15.680" data-duration="1.670" data-track-index="9" style=""><span class="w">empobrece</span> <span class="w"><span class="k">todo</span></span> <span class="w"><span class="k">mundo</span>.</span></div>
+<div id="c14" class="clip cap" data-start="17.280" data-duration="1.280" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">1904</span>,</span></div>
+<div id="c15" class="clip cap" data-start="18.560" data-duration="1.320" data-track-index="9" style=""><span class="w">patenteia</span> <span class="w">um</span> <span class="w">tabuleiro:</span></div>
+<div id="c16" class="clip cap" data-start="19.880" data-duration="1.710" data-track-index="9" style=""><span class="w">o</span> <span class="w"><span class="k">Jogo</span></span> <span class="w"><span class="k">do</span></span> <span class="w"><span class="k">Proprietário</span>.</span></div>
+<div id="c17" class="clip cap" data-start="21.480" data-duration="1.200" data-track-index="9" style=""><span class="w">Aluguéis,</span> <span class="w">ferrovias</span></div>
+<div id="c18" class="clip cap" data-start="22.680" data-duration="0.920" data-track-index="9" style=""><span class="w">e</span> <span class="w">uma</span> <span class="w">casa:</span></div>
+<div id="c19" class="clip cap" data-start="23.600" data-duration="1.110" data-track-index="9" style=""><span class="w"><span class="k">vá</span></span> <span class="w"><span class="k">para</span></span> <span class="w"><span class="k">a</span></span> <span class="w"><span class="k">cadeia</span>.</span></div>
+<div id="c20" class="clip cap" data-start="24.613" data-duration="1.907" data-track-index="9" style=""><span class="w">O</span> <span class="w">truque:</span> <span class="w"><span class="k">duas</span></span> <span class="w"><span class="k">regras</span>.</span></div>
+<div id="c21" class="clip cap" data-start="26.520" data-duration="1.480" data-track-index="9" style=""><span class="w">Numa,</span> <span class="w">todos</span> <span class="w"><span class="k">prosperam</span>.</span></div>
+<div id="c22" class="clip cap" data-start="28.000" data-duration="1.400" data-track-index="9" style=""><span class="w">Na</span> <span class="w">outra,</span> <span class="w">um</span> <span class="w"><span class="k">esmaga</span></span></div>
+<div id="c23" class="clip cap" data-start="29.400" data-duration="0.910" data-track-index="9" style=""><span class="w">os</span> <span class="w">demais.</span></div>
+<div id="c24" class="clip cap" data-start="30.200" data-duration="0.920" data-track-index="9" style=""><span class="w">O</span> <span class="w">jogo</span> <span class="w">se</span> <span class="w">espalha</span></div>
+<div id="c25" class="clip cap" data-start="31.120" data-duration="1.670" data-track-index="9" style=""><span class="w">em</span> <span class="w">cópias</span> <span class="w"><span class="k">feitas</span></span> <span class="w"><span class="k">à</span></span> <span class="w"><span class="k">mão</span>.</span></div>
+<div id="c26" class="clip cap" data-start="32.714" data-duration="2.076" data-track-index="9" style=""><span class="w">E</span> <span class="w">aqui</span> <span class="w">a</span> <span class="w">história</span> <span class="w"><span class="k">vira</span>.</span></div>
+<div id="c27" class="clip cap" data-start="34.720" data-duration="1.160" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">1935</span>,</span></div>
+<div id="c28" class="clip cap" data-start="35.880" data-duration="0.960" data-track-index="9" style=""><span class="w"><span class="k">Charles</span></span> <span class="w"><span class="k">Darrow</span></span> <span class="w">vende</span></div>
+<div id="c29" class="clip cap" data-start="36.840" data-duration="1.640" data-track-index="9" style=""><span class="w">sua</span> <span class="w">versão</span> <span class="w">à</span> <span class="w">Parker</span> <span class="w">Brothers,</span></div>
+<div id="c30" class="clip cap" data-start="38.480" data-duration="1.030" data-track-index="9" style=""><span class="w">como</span> <span class="w"><span class="k">inventor</span>.</span></div>
+<div id="c31" class="clip cap" data-start="39.400" data-duration="0.720" data-track-index="9" style=""><span class="w">E</span> <span class="w">Lizzie?</span></div>
+<div id="c32" class="clip cap" data-start="40.120" data-duration="0.880" data-track-index="9" style=""><span class="w">A</span> <span class="w">Parker</span> <span class="w">compra</span></div>
+<div id="c33" class="clip cap" data-start="41.000" data-duration="0.760" data-track-index="9" style=""><span class="w">a</span> <span class="w">patente</span> <span class="w">dela</span></div>
+<div id="c34" class="clip cap" data-start="41.760" data-duration="1.560" data-track-index="9" style=""><span class="w">por</span> <span class="w"><span class="k">US$</span></span> <span class="w"><span class="k">500</span>.</span></div>
+<div id="c35" class="clip cap" data-start="43.320" data-duration="1.070" data-track-index="9" style=""><span class="w"><span class="k">Sem</span></span> <span class="w"><span class="k">royalties</span>.</span></div>
+<div id="c36" class="clip cap" data-start="44.280" data-duration="1.520" data-track-index="9" style=""><span class="w">Darrow</span> <span class="w">vira</span> <span class="w"><span class="k">milionário</span>.</span></div>
+<div id="c37" class="clip cap" data-start="45.800" data-duration="0.920" data-track-index="9" style=""><span class="w">Ela</span> <span class="w">fica</span> <span class="w">fora</span></div>
+<div id="c38" class="clip cap" data-start="46.720" data-duration="1.270" data-track-index="9" style=""><span class="w">da</span> <span class="w">história</span> <span class="w">oficial.</span></div>
+<div id="c39" class="clip cap" data-start="47.880" data-duration="1.080" data-track-index="9" style=""><span class="w">Só</span> <span class="w">nos</span> <span class="w"><span class="k">anos</span></span> <span class="w"><span class="k">70</span>,</span></div>
+<div id="c40" class="clip cap" data-start="48.960" data-duration="0.840" data-track-index="9" style=""><span class="w">num</span> <span class="w">processo,</span></div>
+<div id="c41" class="clip cap" data-start="49.800" data-duration="1.320" data-track-index="9" style=""><span class="w">um</span> <span class="w">professor</span> <span class="w">desenterra</span></div>
+<div id="c42" class="clip cap" data-start="51.120" data-duration="1.190" data-track-index="9" style=""><span class="w">as</span> <span class="w"><span class="k">patentes</span></span> <span class="w">dela.</span></div>
+<div id="c43" class="clip cap" data-start="52.230" data-duration="1.050" data-track-index="9" style=""><span class="w">Ela</span> <span class="w">criou</span> <span class="w">um</span> <span class="w">jogo</span></div>
+<div id="c44" class="clip cap" data-start="53.280" data-duration="1.160" data-track-index="9" style=""><span class="w">contra</span> <span class="w">o</span> <span class="w">monopólio,</span></div>
+<div id="c45" class="clip cap" data-start="54.440" data-duration="1.560" data-track-index="9" style=""><span class="w">e</span> <span class="w">perdeu</span> <span class="w">o</span> <span class="w"><span class="k">próprio</span></span> <span class="w"><span class="k">jogo</span>.</span></div>
+<div id="c46" class="clip cap" data-start="56.000" data-duration="1.670" data-track-index="9" style=""><span class="w">Qual</span> <span class="w"><span class="k">regra</span></span> <span class="w">você</span> <span class="w">escolheria?</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const TOTAL = 59.320;
+tl.fromTo("#progfill",{scaleX:0},{scaleX:1,duration:57.720,ease:"none"},0);
+tl.fromTo("#grain",{backgroundPosition:"0px 0px"},{backgroundPosition:"768985px 543179px",duration:TOTAL,ease:"steps(889)"},0);
+// cena 1
+tl.fromTo("#h-tag",{y:14},{y:0,duration:.6,ease:"expo.out"},0.05);tl.fromTo("#h-2",{scale:1.04},{scale:1,duration:.4,ease:"expo.out"},3.640);
+// cena 2
+tl.fromTo("#t-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},5.190);tl.fromTo("#t-card",{y:90,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},5.440);tl.fromTo("#t-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},6.850);
+// cena 3
+tl.fromTo("#l-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},8.990);tl.fromTo("#l-n .lt",{opacity:.25,filter:"blur(5px)"},{opacity:1,filter:"blur(0px)",duration:.12,stagger:.045},10.210);tl.fromTo("#l-tw *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.5,stagger:0.03,ease:"power2.inOut"},10.560);tl.fromTo("#l-j",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},11.250);
+// cena 4
+tl.fromTo("#g-n .lt",{opacity:.25,filter:"blur(5px)"},{opacity:1,filter:"blur(0px)",duration:.12,stagger:.04},12.950);tl.fromTo("#g-s",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},13.500);tl.fromTo("#g-grid .lot",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,stagger:.025,ease:"expo.out"},13.300);tl.to("#g-grid .lot",{backgroundColor:"#374151",borderColor:"#6B7280",duration:.2,stagger:{each:.035,from:"start"},ease:"power2.inOut"},14.580);tl.fromTo("#g-t",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:.2},15.280);
+// cena 5
+(function(){const o={v:1890};const el=document.getElementById("p-c");tl.to(o,{v:1904,duration:1.1999999999999986,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},17.230);})();tl.fromTo("#p-card",{y:120,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},17.780);
+// cena 6
+tl.fromTo("#b-svg *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.3,stagger:0.03,ease:"power2.inOut"},21.400);tl.fromTo("#b-r",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},21.680);tl.fromTo("#b-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},21.930);tl.fromTo("#b-j",{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"power4.out"},23.500);tl.fromTo("#b-k",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},24.000);
+// cena 7
+tl.fromTo("#r-t",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},24.563);tl.fromTo("#r-ln *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.8,stagger:0.06,ease:"power2.inOut"},24.813);tl.fromTo("#r-a",{x:-60,opacity:0},{x:0,opacity:1,duration:.55,ease:"expo.out"},26.320);tl.fromTo("#r-a .lb",{scaleY:.3},{scaleY:1.4,duration:.8,stagger:.05,ease:"expo.out"},26.920);tl.fromTo("#r-b",{x:60,opacity:0},{x:0,opacity:1,duration:.55,ease:"expo.out"},27.960);tl.fromTo("#r-b .rb0",{scaleY:1},{scaleY:1.6,backgroundColor:"#F9FAFB",duration:.7,ease:"expo.out"},28.860);tl.fromTo("#r-b .rb1,#r-b .rb2,#r-b .rb3",{scaleY:1},{scaleY:.15,duration:.6,stagger:.05,ease:"power3.in"},28.910);
+// cena 8
+tl.fromTo("#cp0 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.9,stagger:0.01,ease:"power2.inOut"},30.150);tl.fromTo("#cp1 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.9,stagger:0.01,ease:"power2.inOut"},30.500);tl.fromTo("#cp2 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.9,stagger:0.01,ease:"power2.inOut"},30.850);tl.fromTo("#cp3 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.9,stagger:0.01,ease:"power2.inOut"},31.200);tl.fromTo("#cp4 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.9,stagger:0.01,ease:"power2.inOut"},31.550);tl.fromTo("#c-t",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},31.090);
+// cena 9
+tl.fromTo("#w-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.25},32.664);tl.fromTo("#w-2",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.5,ease:"expo.out"},33.850);
+// cena 10
+tl.fromTo("#d-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},34.670);tl.fromTo("#d-n .lt",{opacity:.25,filter:"blur(5px)"},{opacity:1,filter:"blur(0px)",duration:.12,stagger:.04},35.730);tl.fromTo("#d-ar *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.6,stagger:0.06,ease:"power2.inOut"},36.480);tl.fromTo("#d-p",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},37.477);tl.fromTo("#d-st",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.25,ease:"power4.out"},38.540);
+// cena 11
+tl.fromTo("#z-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},39.350);tl.fromTo("#z-card",{y:50,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},39.400);tl.to("#z-bar",{scaleX:0,duration:.45,ease:"power3.in"},41.800);tl.fromTo("#z-val",{color:"#1B1F27"},{color:"#C2410C",duration:.3},43.420);tl.fromTo("#z-n",{opacity:0},{opacity:1,duration:.2},41.900);(function(){const o={v:0};const el=document.getElementById("z-c");tl.to(o,{v:500,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},41.900);})();
+// cena 12
+tl.fromTo("#x-a",{y:50,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},44.230);tl.fromTo("#x-ln *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.8,stagger:0.06,ease:"power2.inOut"},44.480);tl.fromTo("#x-b",{y:50,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},45.650);tl.to("#x-bn",{color:"#6B7280",duration:.6,ease:"power2.inOut"},46.720);tl.fromTo("#x-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},47.220);
+// cena 13
+tl.fromTo("#o-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},47.830);tl.fromTo("#o-s",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},49.120);tl.fromTo("#o-card",{y:260,opacity:0,filter:"blur(10px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.9,ease:"expo.out"},50.230);tl.fromTo("#o-g",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},50.980);tl.fromTo("#o-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},51.180);
+// cena 14
+tl.fromTo("#f-1 .wd",{color:"#4B5563"},{color:"#F9FAFB",duration:.1,stagger:.1},52.180);tl.fromTo("#f-2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},54.410);tl.fromTo("#f-q",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},55.900);tl.fromTo("#f-s",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.3},57.820);
+tl.fromTo("#c1 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},0.069);
+tl.fromTo("#c2 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},1.280);
+tl.fromTo("#c3 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},3.120);
+tl.fromTo("#c4 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},4.240);
+tl.fromTo("#c5 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},5.240);
+tl.fromTo("#c6 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},6.400);
+tl.fromTo("#c7 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},7.640);
+tl.fromTo("#c8 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},9.040);
+tl.fromTo("#c9 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},10.360);
+tl.fromTo("#c10 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},11.400);
+tl.fromTo("#c11 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},13.000);
+tl.fromTo("#c12 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},14.680);
+tl.fromTo("#c13 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},15.680);
+tl.fromTo("#c14 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},17.280);
+tl.fromTo("#c15 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},18.560);
+tl.fromTo("#c16 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},19.880);
+tl.fromTo("#c17 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},21.480);
+tl.fromTo("#c18 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},22.680);
+tl.fromTo("#c19 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},23.600);
+tl.fromTo("#c20 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},24.613);
+tl.fromTo("#c21 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},26.520);
+tl.fromTo("#c22 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},28.000);
+tl.fromTo("#c23 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},29.400);
+tl.fromTo("#c24 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},30.200);
+tl.fromTo("#c25 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},31.120);
+tl.fromTo("#c26 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},32.714);
+tl.fromTo("#c27 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},34.720);
+tl.fromTo("#c28 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},35.880);
+tl.fromTo("#c29 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},36.840);
+tl.fromTo("#c30 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},38.480);
+tl.fromTo("#c31 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},39.400);
+tl.fromTo("#c32 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},40.120);
+tl.fromTo("#c33 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},41.000);
+tl.fromTo("#c34 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},41.760);
+tl.fromTo("#c35 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},43.320);
+tl.fromTo("#c36 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},44.280);
+tl.fromTo("#c37 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},45.800);
+tl.fromTo("#c38 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},46.720);
+tl.fromTo("#c39 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},47.880);
+tl.fromTo("#c40 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},48.960);
+tl.fromTo("#c41 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},49.800);
+tl.fromTo("#c42 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},51.120);
+tl.fromTo("#c43 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},52.230);
+tl.fromTo("#c44 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},53.280);
+tl.fromTo("#c45 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},54.440);
+tl.fromTo("#c46 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},56.000);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
