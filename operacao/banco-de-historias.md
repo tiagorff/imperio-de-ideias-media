@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 29/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 30/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -24,7 +24,7 @@ Atualizado em 29/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 3 | Barão de Mauá: o maior empresário do Império que perdeu tudo | Brasil, séc. XIX | G, I, C | O banco que nasceu do banco dele negou o socorro | 8,7 | Alta | PUBLICADO 27/11 (EP05) |
 | 4 | Adidas x Puma: irmãos Dassler rompem e dividem uma cidade | Alemanha, 1924–2009 | E | Uma briga de família que criou duas gigantes | 8,9 | Alta | PUBLICADO (EP02, 24/11) |
 | 5 | Nintendo começou vendendo cartas de baralho (hanafuda) | Japão, 1889– | D, B | 130 anos antes do videogame | 8,5 | Alta | AGENDADO 26/11 17h (EP04, Buffer IG + TikTok) |
-| 6 | Elizabeth Magie e o jogo que virou o Monopoly | EUA, 1904–1935 | H | O jogo foi criado para criticar monopólios | 8,4 | Alta | AGENDADO 29/11 17h (EP07, Buffer IG + TikTok) |
+| 6 | Elizabeth Magie e o jogo que virou o Monopoly | EUA, 1904–1935 | H | O jogo foi criado para criticar monopólios | 8,4 | Alta | PUBLICADO 29/11 (EP07) |
 | 7 | Madam C. J. Walker, pioneira entre as milionárias self-made | EUA, 1905–1919 | A | Filha de ex-escravizados que criou um império de cosméticos | 8,4 | A verificar | IDEIA (01/12) |
 | 8 | Silvio Santos: de camelô no Rio a dono de rede de TV | Brasil, 1940s– | A, I | A voz que vendia na rua | 8,7 | A verificar | IDEIA (03/12) |
 | 9 | Blockbuster recusa comprar a Netflix | EUA, 2000 | J, C | A reunião em que riram da Netflix | 8,5 | Alta | PUBLICADO 28/11 (EP06) |
@@ -50,7 +50,7 @@ Atualizado em 29/11/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 29 | Sony Walkman: o produto que ninguém pediu | Japão, 1979 | F | Um gravador sem botão de gravar | 8,0 | A verificar | IDEIA (19/12) |
 | 30 | Swatch salva a relojoaria suíça | Suíça, 1983 | D | O relógio de plástico contra o quartzo japonês | 7,9 | A verificar | IDEIA (29/12) |
 
-Temas adicionais do calendário (fora do banco original): Fordlândia (30/11), Airbnb e o cereal (11/12), Natura (14/12), Bauducco (23/12), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
+Temas adicionais do calendário (fora do banco original): Fordlândia (30/11 — AGENDADO, EP08, confiança Alta), Airbnb e o cereal (11/12), Natura (14/12), Bauducco (23/12), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
 
 ## Ficha do EP01 — Kodak
 
@@ -109,12 +109,21 @@ Temas adicionais do calendário (fora do banco original): Fordlândia (30/11), A
 
 ## Ficha do EP07 — Monopoly e Lizzie Magie
 
-- **Status:** AGENDADO para 29/11/2026 às 17h00 via Buffer — Instagram Reel (post 6b0c5b47ccd88670281298cd) e TikTok (post 6b0c5b4829c771e720bf012b), capa = quadro aos 1,5 s (`thumbnailOffset` 1500). Arquivos: `episodios/2026-11-29_monopoly/` (video.mp4, capa.jpg, legenda.txt, fontes.md, producao/cenas_hf.py, hf/index.html, trilha.py, timing.json, words.json, narracao.mp3, roteiro.txt). Commit 19b3b2b. Motor HyperFrames (2º episódio).
+- **Status:** PUBLICADO em 29/11/2026 (Instagram às 17h01: https://www.instagram.com/reel/DgVo2rgBloL/ ; TikTok às 17h01: https://tiktok.com/@tiagobtc/video/7713685763686206721) via Buffer — Instagram Reel (post 6b0c5b47ccd88670281298cd) e TikTok (post 6b0c5b4829c771e720bf012b), capa = quadro aos 1,5 s (`thumbnailOffset` 1500). Arquivos: `episodios/2026-11-29_monopoly/` (video.mp4, capa.jpg, legenda.txt, fontes.md, producao/cenas_hf.py, hf/index.html, trilha.py, timing.json, words.json, narracao.mp3, roteiro.txt). Commit 19b3b2b. Motor HyperFrames (2º episódio).
 - **Âncora de marca:** "O Monopoly, jogo de esmagar rivais, nasceu para criticar monopólios." (Monopoly na 2ª palavra); MONOPOLY grande em dourado + "O JOGO DE FICAR RICO NASCEU CONTRA OS MONOPÓLIOS" + cartão "A INVENTORA RECEBEU" tarjado desde o 1º quadro.
 - **Roteiro (151 palavras, 14 falas, voz 57,5 s sem aceleração → vídeo 59,3 s):** gancho → loop "a mulher que o inventou ficou sem crédito, e com quase nada" (ficha com tarja) → virada do século, Lizzie Magie, datilógrafa em Washington → Henry George → 1904, patente do Jogo do Proprietário → aluguéis, ferrovias, "vá para a cadeia" → duas regras (todos prosperam × um esmaga) → cópias feitas à mão → re-gancho "E aqui a história vira" → 1935, Darrow vende à Parker Brothers como inventor → clímax (66%): US$ 500, sem royalties (tarja revelada + contador) → Darrow milionário × ela fora da história oficial → anos 70, um professor (Ralph Anspach) desenterra as patentes → "Ela criou um jogo contra o monopólio, e perdeu o próprio jogo." + "Qual regra você escolheria?".
 - **Fontes:** British Library (2023), History.com, National Women's History Museum (2018), Wikipedia (Lizzie Magie; The Landlord's Game), Lemelson-MIT (Charles Darrow). Detalhes em `fontes.md`.
 - **Decisões de integridade:** as duas regras não são datadas na narração (fontes divergem se já estavam na patente de 1903/04); o anúncio da "escrava americana" ficou de fora (nenhuma fonte dá o ano); números de vendas do Monopoly (fonte única) fora; não se diz que Darrow "roubou" o jogo, só que se apresentou como inventor; a disputa dos anos 70 aparece como "briga na justiça com a Parker" (Anspach foi processado e contestou), não como processo movido por ele.
 - **Notas técnicas:** `check` sem erros (avisos aceitos: barra/capítulos fora da área segura por desenho; 2 textos na faixa estreita do TikTok abaixo de 840 px; legendas curtas abaixo do tempo de leitura). Render "looks" ≈ 3 min; CRF 21, 11,3 MB, −14,8 LUFS, música ~21 dB abaixo da voz. A skill Impeccable proíbe "kicker" acima de título: os rótulos pequenos acima dos títulos foram eliminados neste episódio.
+
+## Ficha do EP08 — Fordlândia
+
+- **Status:** AGENDADO para 30/11/2026 às 17h00 via Buffer — Instagram Reel (post 6b0dabce254107416dd94d13) e TikTok (post 6b0dabd0935a1cc47edbbaf1), capa = quadro aos 5,0 s (`thumbnailOffset` 5000, mostra FORD + "UMA CIDADE AMERICANA NO MEIO DA AMAZÔNIA" + carimbo "HENRY FORD NUNCA FOI LÁ"). Arquivos: `episodios/2026-11-30_fordlandia/` (video.mp4, capa.jpg, legenda.txt, fontes.md, producao/cenas_hf.py, hf/index.html, trilha.py, timing.json, words.json, narracao.mp3, roteiro.txt). Commit 8b246a3. Motor HyperFrames (3º episódio).
+- **Âncora de marca:** "A Ford ergueu uma cidade americana na Amazônia. E Henry Ford nunca foi lá." (Ford na 2ª palavra); FORD grande em dourado + "UMA CIDADE AMERICANA NO MEIO DA AMAZÔNIA" + cartão "O QUE DERRUBOU O PLANO" tarjado desde o 1º quadro.
+- **Roteiro (157 palavras, 14 falas, voz 62,2 s acelerada 1,09× → 57,0 s; vídeo 58,8 s):** gancho → loop "o maior inimigo do plano cabia numa folha" (dossiê com tarja) → anos 20, britânicos controlam a borracha (Plano Stevenson) → Ford quer borracha própria → 1927, concessão de 1 milhão de hectares no Pará → casas, hospital, piscina, golfe → regras: sem álcool, aveia, relógio de ponto → dez. 1930, revolta e relógios quebrados → re-gancho "Mas o pior inimigo era outro" → seringueiras em fileiras apertadas → clímax (65%): o mal-das-folhas (tarja revelada) → 1942: 750 t × 38 mil necessárias → 1945, devolve ao Brasil, prejuízo de mais de US$ 20 milhões → "Dinheiro comprou a cidade. Não comprou a floresta." + "Que gigante você viu ignorar o lugar?".
+- **Fontes:** The Henry Ford (blog "Ford Rubber Plantations in Brazil" e acervo: relógio de ponto destruído na revolta de dezembro de 1930), Wikipedia (Fordlândia), American Heritage (2022), Revista Pesquisa FAPESP (ed. 158, 2009). Detalhes em `fontes.md`.
+- **Decisões de integridade:** preço de venda em 1945 fora (fontes divergem: US$ 244,2 mil, 250 mil, 500 mil); nome "Quebra-Panelas" fora (fonte única); o fungo é "o maior inimigo", não a causa única (pragas, mão de obra e gestão também pesaram); Belterra (1934) omitida por tempo.
+- **Notas técnicas:** a voz saiu longa (157 palavras = 62,2 s): aceleração 1,09×, acima do teto de 1,05× — próximos roteiros devem ficar em ≤ 150 palavras (números por extenso pesam). `check` sem erros (avisos aceitos como no EP07). Render "looks" 3 min 36 s; CRF 21, 10,1 MB, −14,7 LUFS, música ~20 dB abaixo da voz.
 
 ## Notas operacionais
 
