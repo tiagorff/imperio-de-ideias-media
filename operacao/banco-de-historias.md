@@ -50,7 +50,7 @@ Atualizado em 01/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 29 | Sony Walkman: o produto que ninguém pediu | Japão, 1979 | F | Um gravador sem botão de gravar | 8,0 | A verificar | IDEIA (19/12) |
 | 30 | Swatch salva a relojoaria suíça | Suíça, 1983 | D | O relógio de plástico contra o quartzo japonês | 7,9 | A verificar | IDEIA (29/12) |
 
-Temas adicionais do calendário (fora do banco original): Fordlândia (30/11 — AGENDADO, EP08, confiança Alta), Airbnb e o cereal (11/12), Natura (14/12), Bauducco (23/12), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
+Temas adicionais do calendário (fora do banco original): Fordlândia (30/11 — PUBLICADO, EP08, confiança Alta), Airbnb e o cereal (11/12), Natura (14/12), Bauducco (23/12), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
 
 ## Ficha do EP01 — Kodak
 
