@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Bebas";src:url(assets/fonts/BebasNeue-Regular.ttf)}
+@font-face{font-family:"MontSB";src:url(assets/fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:"MontMD";src:url(assets/fonts/Montserrat-Medium.ttf)}
+@font-face{font-family:"MontXB";src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+/* Tokens do estilo premium aprovado (Império de Ideias) */
+:root{
+  --bg0:#07090F; --bg1:#0E1320; --gold:#FBBF24; --orange:#FF6B35; --ink:#F9FAFB; --blue:#3B82F6;
+  --mut:#9CA3AF; --line:#263042; --paper:#ECE6D8; --paper2:#DED6C4; --pink:#1B1F27;
+  /* área segura comum a Reels/TikTok/Shorts em 1080x1920: y 288–1248, x 120–888 (trilho de ações à direita) */
+  --safe-top:288px; --safe-bottom:1248px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg0)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg0);font-family:"MontSB"}
+.scene{position:absolute;inset:0}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 50%,var(--bg0) 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#16233A 1px,transparent 1px),linear-gradient(90deg,#16233A 1px,transparent 1px);background-size:60px 60px;opacity:.45}
+.abs{position:absolute;left:120px;width:768px;text-align:center} /* coluna segura: x 120–888 */
+.bebas{font-family:"Bebas";line-height:.95;letter-spacing:.04em}
+.kicker{font-family:"MontSB";font-size:26px;letter-spacing:6px;color:var(--gold)}
+.gold{color:var(--gold)} .orange{color:var(--orange)} .ink{color:var(--ink)} .mut{color:var(--mut)}
+.shadow{text-shadow:0 4px 18px rgba(0,0,0,.6)}
+/* cartão de documento (papel) com tarja */
+.card{position:absolute;background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--pink)}
+.card .meta{font-family:"MontSB";font-size:21px;letter-spacing:3px;color:#6B6455}
+.card hr{border:0;border-top:2px solid #B8AE98;margin:14px 0 18px}
+.redact{position:absolute;background:#0B0D12;border-radius:4px;transform-origin:right center}
+/* moldura fixa */
+#grain{position:absolute;inset:-300px;background:url(assets/grain.png);opacity:.09;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+#brandtop{position:absolute;top:178px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:rgba(249,250,251,.6)}
+#prog{position:absolute;top:236px;left:80px;width:920px;height:4px;border-radius:2px;background:rgba(249,250,251,.16)}
+#progfill{position:absolute;inset:0;background:var(--gold);border-radius:2px;transform-origin:left center}
+.chap{position:absolute;top:266px;left:80px;width:920px;font-size:24px;letter-spacing:5px}
+.chap .cn{color:var(--gold)} .chap .cy{position:absolute;right:0;color:var(--mut)}
+/* legendas: base da área segura, sem caixa, palavra-chave dourada */
+#capband{position:absolute;left:0;top:1080px;width:1080px;height:260px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,0))}
+.cap{position:absolute;top:1140px;left:120px;width:768px;text-align:center;font-family:"MontSB";font-size:56px;line-height:1.15;color:var(--ink);text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.cap .k{color:var(--gold)}
+.cap .w{display:inline-block}
+
+.line *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stamp{position:absolute;border:8px solid var(--ink);border-radius:10px;color:var(--ink);font-family:Bebas;font-size:100px;letter-spacing:6px;padding:0 26px;line-height:1.05;white-space:nowrap}
+.lt,.wd{display:inline-block;white-space:pre}
+.wd{margin:0 .12em}
+.card .meta{font-size:28px;letter-spacing:2px}
+.foot{position:absolute;left:120px;width:768px;text-align:center;font-family:MontMD;font-size:28px;color:#C9CED6;letter-spacing:1px}
+.lbl{position:absolute;font-family:Bebas;letter-spacing:3px;color:#C9CED6;text-align:center}
+.box{position:absolute;border:5px solid #F9FAFB;border-radius:10px;font-family:Bebas;font-size:50px;letter-spacing:3px;color:#F9FAFB;text-align:center;line-height:96px;height:96px;background:#0B0D12}
+.bar{position:absolute;height:64px;border-radius:6px;transform-origin:left center}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="57.110" data-width="1080" data-height="1920">
+<div id="s1" class="clip scene" data-start="0.000" data-duration="4.080" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0B1A2E 50%,#07090F)"></div><div class="grid" style="opacity:.2"></div>
+<div id="h-m" class="abs bebas ink shadow" style="top:310px;font-size:230px;line-height:1;letter-spacing:.08em">NOKIA</div>
+<div id="h-1" class="abs bebas ink shadow" style="top:520px;font-size:74px;line-height:1;white-space:nowrap">A RAINHA DOS CELULARES</div>
+<div id="h-2" class="abs bebas gold shadow" style="top:612px;font-size:90px;line-height:1;white-space:nowrap">COMEÇOU FAZENDO PAPEL</div>
+<div style="position:absolute;left:170px;top:770px;width:668px;rotate:-3deg">
+  <div id="h-tag" style="background:#0B0D12;border:5px solid var(--ink);border-radius:10px;padding:20px 30px 16px;text-align:center">
+    <div style="font-family:MontXB;font-size:30px;letter-spacing:3px;color:var(--ink)">A FRASE DA QUEDA</div>
+    <div style="position:relative;height:92px;margin-top:8px"><div class="redact" style="left:30px;top:4px;width:540px;height:84px;background:#2A303B"></div></div>
+  </div>
+</div></div>
+<div id="s2" class="clip scene" data-start="4.080" data-duration="3.205" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#17110A 50%,#07090F)"></div>
+<div id="t-1" class="abs bebas ink shadow" style="top:316px;font-size:110px">A FRASE DA QUEDA</div>
+<div style="position:absolute;left:150px;top:480px;width:708px;rotate:-1.5deg"><div id="t-card" data-layout-allow-overlap class="card" style="position:relative;height:340px;padding:28px 40px">
+  <div class="meta">MEMORANDO INTERNO · NOKIA · FEV. 2011</div><hr>
+  <div style="font-family:MontXB;font-size:32px">DE: STEPHEN ELOP, PRESIDENTE</div>
+  <div style="position:relative;height:140px;margin-top:22px"><div id="t-val" data-layout-ignore class="bebas" style="font-size:64px;line-height:1;position:absolute;top:6px;left:0;width:628px;color:#1B1F27">ESTAMOS NUMA PLATAFORMA EM CHAMAS</div>
+  <div id="t-bar" class="redact" style="left:-6px;top:-4px;width:640px;height:140px"></div></div>
+</div></div>
+<div style="position:absolute;left:300px;top:930px;rotate:-4deg"><div id="t-st" class="stamp" style="font-size:66px;background:#0B0D12">VEIO DO CHEFE</div></div></div>
+<div id="s3" class="clip scene" data-start="7.285" data-duration="4.807" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0E1320 50%,#07090F)"></div><div class="grid" style="opacity:.3"></div>
+<div id="n-l" class="abs bebas ink shadow" style="top:316px;font-size:90px">FINLÂNDIA</div>
+<div id="n-y" class="abs bebas gold shadow" style="top:410px;font-size:200px"><span id="n-c">1850</span></div>
+<svg id="n-svg" class="line" viewBox="-270 -160 540 380" width="560" style="position:absolute;left:260px;top:640px;overflow:visible" stroke="#F9FAFB" stroke-width="5"><path pathLength="1" d="M-200,120 L-200,0 L-120,-50 L-120,0 L-40,-50 L-40,0 L40,-50 L40,120 Z"/><path pathLength="1" d="M60,120 L60,-20 L200,-20 L200,120"/><path pathLength="1" d="M120,-20 L120,-150 L150,-150 L150,-20"/><path pathLength="1" d="M-160,40 L-130,40 L-130,80 L-160,80 Z M-80,40 L-50,40 L-50,80 L-80,80 Z"/><path pathLength="1" d="M-260,160 C-200,140 -140,180 -80,160 C-20,140 40,180 100,160 C160,140 220,180 260,160"/><path pathLength="1" d="M-240,200 C-180,180 -120,220 -60,200 C0,180 60,220 120,200 C180,180 220,210 250,200"/></svg>
+<div id="n-f" class="foot" style="top:1050px">Fundada por Fredrik Idestam, perto de Tampere</div></div>
+<div id="s4" class="clip scene" data-start="12.092" data-duration="3.846" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0E1320 50%,#07090F)"></div>
+<div id="f-y" class="abs bebas ink shadow" style="top:316px;font-size:150px"><span id="f-c">1950</span></div>
+<div id="f-1" class="box" style="left:120px;top:520px;width:230px">PAPEL</div>
+<div id="f-2" class="box" style="left:389px;top:520px;width:230px">BORRACHA</div>
+<div id="f-3" class="box" style="left:658px;top:520px;width:230px">CABOS</div>
+<svg id="f-ln" class="line" viewBox="0 0 768 160" width="768" style="position:absolute;left:120px;top:630px;overflow:visible" stroke="#6B7280" stroke-width="5">
+ <path pathLength="1" d="M115,0 L115,60 L384,60 M384,0 L384,140 M653,0 L653,60 L384,60"/></svg>
+<div id="f-n" class="abs bebas gold shadow" style="top:790px;font-size:170px;letter-spacing:.08em">NOKIA</div>
+<div id="f-f" class="foot" style="top:990px">Nokia Ab, Finnish Rubber Works e Finnish Cable Works</div></div>
+<div id="s5" class="clip scene" data-start="15.938" data-duration="4.539" data-track-index="1" style=""><div class="bg"></div>
+<svg id="p-1" class="line" viewBox="-100 -110 200 210" width="200" style="position:absolute;left:200px;top:320px;overflow:visible" stroke="#F9FAFB" stroke-width="6"><path pathLength="1" d="M-40,-90 L20,-90 L20,40 L70,60 C90,70 90,90 70,90 L-40,90 Z"/></svg><svg id="p-2" class="line" viewBox="-100 -110 200 210" width="200" style="position:absolute;left:600px;top:320px;overflow:visible" stroke="#F9FAFB" stroke-width="6"><circle pathLength="1" cx="0" cy="0" r="85"/><circle pathLength="1" cx="0" cy="0" r="40"/></svg><svg id="p-3" class="line" viewBox="-100 -110 200 210" width="200" style="position:absolute;left:200px;top:600px;overflow:visible" stroke="#F9FAFB" stroke-width="6"><path pathLength="1" d="M-80,60 C-80,-80 80,-80 80,0 C80,60 -40,60 -40,0 C-40,-40 40,-40 40,0"/></svg><svg id="p-4" class="line" viewBox="-100 -110 200 210" width="200" style="position:absolute;left:600px;top:600px;overflow:visible" stroke="#F9FAFB" stroke-width="6"><path pathLength="1" d="M-85,-60 L85,-60 L85,70 L-85,70 Z M-65,-40 L65,-40 L65,50 L-65,50 Z M-30,-60 L-60,-100 M30,-60 L60,-100"/></svg>
+<div id="p-l1" class="lbl" style="left:180px;top:540px;width:240px;font-size:48px">BOTAS</div>
+<div id="p-l2" class="lbl" style="left:580px;top:540px;width:240px;font-size:48px">PNEUS</div>
+<div id="p-l3" class="lbl" style="left:180px;top:820px;width:240px;font-size:48px">CABOS</div>
+<div id="p-l4" class="lbl" style="left:580px;top:820px;width:240px;font-size:48px">TELEVISORES</div>
+<div id="p-x" class="abs bebas gold shadow" style="top:920px;font-size:120px">PREJUÍZOS</div></div>
+<div id="s6" class="clip scene" data-start="20.477" data-duration="3.615" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0B1A2E 50%,#07090F)"></div><div class="grid" style="opacity:.25"></div>
+<div id="o-y" class="abs bebas gold shadow" style="top:316px;font-size:150px">1992</div>
+<div id="o-n" class="abs bebas ink shadow" style="top:480px;font-size:110px"><span class="lt">J</span><span class="lt">O</span><span class="lt">R</span><span class="lt">M</span><span class="lt">A</span><span class="lt"> </span><span class="lt">O</span><span class="lt">L</span><span class="lt">L</span><span class="lt">I</span><span class="lt">L</span><span class="lt">A</span></div>
+<div id="o-s" class="abs" style="top:600px;font-family:MontMD;font-size:34px;color:#C9CED6">novo presidente da Nokia</div>
+<svg id="o-ph" class="line" viewBox="-80 -190 160 380" width="150" style="position:absolute;left:465px;top:680px;overflow:visible" stroke="#F9FAFB" stroke-width="6"><path pathLength="1" d="M-60,-160 C-60,-180 60,-180 60,-160 L60,160 C60,180 -60,180 -60,160 Z"/><path pathLength="1" d="M-40,-130 L40,-130 L40,-40 L-40,-40 Z"/><path pathLength="1" d="M-40,20 L-20,20"/><path pathLength="1" d="M-10,20 L10,20"/><path pathLength="1" d="M20,20 L40,20"/><path pathLength="1" d="M-40,55 L-20,55"/><path pathLength="1" d="M-10,55 L10,55"/><path pathLength="1" d="M20,55 L40,55"/><path pathLength="1" d="M-40,90 L-20,90"/><path pathLength="1" d="M-10,90 L10,90"/><path pathLength="1" d="M20,90 L40,90"/><path pathLength="1" d="M-40,125 L-20,125"/><path pathLength="1" d="M-10,125 L10,125"/><path pathLength="1" d="M20,125 L40,125"/></svg>
+<div id="o-t" class="abs bebas ink" style="top:1050px;font-size:64px">TUDO EM TELEFONES</div></div>
+<div id="s7" class="clip scene" data-start="24.092" data-duration="3.923" data-track-index="1" style=""><div class="bg"></div>
+<div id="m-y" class="abs bebas ink shadow" style="top:316px;font-size:150px">1998</div>
+<div id="m-l1" class="lbl" style="left:120px;top:540px;width:250px;font-size:56px;text-align:left;color:#F9FAFB">NOKIA</div>
+<div id="m-b1" class="bar" style="left:330px;top:530px;width:530px;background:#FBBF24"></div>
+<div id="m-l2" class="lbl" style="left:120px;top:660px;width:250px;font-size:56px;text-align:left">MOTOROLA</div>
+<div id="m-b2" class="bar" style="left:330px;top:650px;width:440px;background:#4B5563"></div>
+<div id="m-n" class="abs bebas gold shadow" style="top:790px;font-size:130px">Nº 1 DO MUNDO</div>
+<div id="m-f" class="foot" style="top:960px">22,9% das vendas mundiais em 1998 (Gartner)</div></div>
+<div id="s8" class="clip scene" data-start="28.015" data-duration="4.116" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#17110A 50%,#07090F)"></div>
+<div id="q-y" class="abs bebas ink shadow" style="top:316px;font-size:150px">2007</div>
+<svg id="q-r" viewBox="-150 -150 300 300" width="420" style="position:absolute;left:330px;top:480px;overflow:visible;rotate:-90deg">
+ <circle cx="0" cy="0" r="120" fill="none" stroke="#374151" stroke-width="34"/>
+ <circle id="q-arc" pathLength="1" cx="0" cy="0" r="120" fill="none" stroke="#FBBF24" stroke-width="34" stroke-dasharray="0.4 1" stroke-dashoffset="0.4"/></svg>
+<div id="q-n" class="abs bebas gold shadow" style="top:620px;font-size:140px">~<span id="q-c">0</span>%</div>
+<div id="q-l" class="abs bebas ink" style="top:950px;font-size:64px">DO MERCADO DE CELULARES</div></div>
+<div id="s9" class="clip scene" data-start="32.131" data-duration="2.807" data-track-index="1" style=""><div class="bg" style="background:#030407"></div>
+<div id="v-w" style="position:absolute;inset:0">
+<div id="v-1" class="abs bebas ink" style="top:420px;font-size:96px">MAS AQUI A HISTÓRIA</div>
+<div id="v-2" class="abs bebas orange shadow" style="top:540px;font-size:250px">VIRA</div></div>
+<svg id="v-ph" class="line" viewBox="-100 -210 200 420" width="200" style="position:absolute;left:440px;top:420px;overflow:visible" stroke="#F9FAFB" stroke-width="5"><path pathLength="1" d="M-80,-170 C-80,-190 -60,-200 -40,-200 L40,-200 C60,-200 80,-190 80,-170 L80,170 C80,190 60,200 40,200 L-40,200 C-60,200 -80,190 -80,170 Z"/><path pathLength="1" d="M-66,-160 L66,-160 L66,150 L-66,150 Z"/><circle pathLength="1" cx="0" cy="176" r="12"/></svg>
+<div id="v-i" class="abs bebas ink shadow" style="top:900px;font-size:80px">CHEGA O IPHONE · 2007</div></div>
+<div id="s10" class="clip scene" data-start="34.938" data-duration="3.924" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#17110A 50%,#07090F)"></div>
+<div id="z0-y" class="abs bebas ink shadow" style="top:316px;font-size:130px">2011</div>
+<div style="position:absolute;left:150px;top:480px;width:708px;rotate:1.5deg"><div id="w-card" data-layout-allow-overlap class="card" style="position:relative;height:340px;padding:28px 40px">
+  <div class="meta">MEMORANDO INTERNO · NOKIA · FEV. 2011</div><hr>
+  <div style="font-family:MontXB;font-size:32px">DE: STEPHEN ELOP, PRESIDENTE</div>
+  <div style="position:relative;height:140px;margin-top:22px"><div id="w-val" data-layout-ignore class="bebas" style="font-size:64px;line-height:1;position:absolute;top:6px;left:0;width:628px;color:#1B1F27">ESTAMOS NUMA PLATAFORMA EM CHAMAS</div>
+  <div id="w-bar" class="redact" style="left:-6px;top:-4px;width:640px;height:140px"></div></div>
+</div></div>
+<div style="position:absolute;left:520px;top:930px;rotate:5deg"><div id="w-st" class="stamp" style="font-size:80px;background:#0B0D12">VAZOU</div></div></div>
+<div id="s11" class="clip scene" data-start="38.862" data-duration="3.076" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#2A0F06 55%,#07090F)"></div>
+<div style="position:absolute;left:150px;top:380px;width:708px;rotate:-1deg"><div id="z-card" data-layout-allow-overlap class="card" style="position:relative;height:340px;padding:28px 40px">
+  <div class="meta">MEMORANDO INTERNO · NOKIA · FEV. 2011</div><hr>
+  <div style="font-family:MontXB;font-size:32px">DE: STEPHEN ELOP, PRESIDENTE</div>
+  <div style="position:relative;height:140px;margin-top:22px"><div id="z-val"  class="bebas" style="font-size:64px;line-height:1;position:absolute;top:6px;left:0;width:628px;color:#1B1F27">ESTAMOS NUMA PLATAFORMA EM CHAMAS</div>
+  <div id="z-bar" class="redact" style="left:-6px;top:-4px;width:640px;height:140px"></div></div>
+</div></div>
+<div id="z-f" class="foot" style="top:860px">Memorando de Stephen Elop, fev. 2011 (tradução livre)</div></div>
+<div id="s12" class="clip scene" data-start="41.938" data-duration="2.885" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#0B1A2E 50%,#07090F)"></div>
+<div id="v2-y" class="abs bebas ink shadow" style="top:316px;font-size:150px">2013</div>
+<div id="v2-a" class="box" style="left:120px;top:560px;width:300px">NOKIA</div>
+<svg id="v2-ar" class="line" viewBox="0 0 160 60" width="160" style="position:absolute;left:424px;top:578px;overflow:visible" stroke="#FBBF24" stroke-width="7">
+ <path pathLength="1" d="M5,30 L150,30 M120,5 L150,30 L120,55"/></svg>
+<div id="v2-b" class="box" style="left:588px;top:560px;width:300px">MICROSOFT</div>
+<div id="v2-l" class="abs bebas gold" style="top:720px;font-size:80px">A DIVISÃO DE CELULARES</div></div>
+<div id="s13" class="clip scene" data-start="44.823" data-duration="3.452" data-track-index="1" style=""><div class="bg" style="background:linear-gradient(180deg,#07090F,#17110A 50%,#07090F)"></div>
+<div id="e-p" class="abs bebas ink" style="top:400px;font-size:80px">UM NEGÓCIO DE</div>
+<div id="e-n" class="abs bebas gold shadow" style="top:500px;font-size:190px;white-space:nowrap">€ <span id="e-c">0,00</span></div>
+<div id="e-b" class="abs bebas ink" style="top:700px;font-size:90px">BILHÕES</div>
+<div id="e-f" class="foot" style="top:880px">€ 3,79 bi pela divisão + € 1,65 bi em patentes</div></div>
+<div id="s14" class="clip scene" data-start="48.275" data-duration="3.856" data-track-index="1" style=""><div class="bg" style="background:#05060A"></div>
+<div id="y-t" class="abs bebas" style="top:330px;font-size:50px;white-space:nowrap;color:#C9CED6">PAPEL → BORRACHA → CELULARES → ?</div>
+<div id="y-1" class="abs bebas ink" style="top:440px;font-size:90px;line-height:1">JÁ TROCOU DE NEGÓCIO UMA VEZ</div>
+<div id="y-2" class="abs bebas gold shadow" style="top:720px;font-size:130px;line-height:1">NÃO VIU A SEGUNDA TROCA</div>
+<div id="y-f" class="foot" style="top:1000px">A Nokia sobreviveu: hoje faz equipamentos de rede.</div></div>
+<div id="s15" class="clip scene" data-start="52.131" data-duration="4.979" data-track-index="1" style=""><div class="bg" style="background:#05060A"></div>
+<div id="q2-1" class="abs bebas ink" style="top:400px;font-size:90px;line-height:1;white-space:nowrap">QUE GIGANTE DE HOJE</div>
+<div id="q2-2" class="abs bebas gold shadow" style="top:520px;font-size:120px;line-height:1">ESTÁ EM CHAMAS?</div>
+<div id="q2-s" class="abs bebas" style="top:1010px;font-size:44px;letter-spacing:10px;color:#C9CED6">IMPÉRIO DE IDEIAS</div></div>
+<div id="vig" data-layout-ignore class="clip" data-start="0" data-duration="57.110" data-track-index="5"></div>
+<div id="grain" data-layout-ignore class="clip" data-start="0" data-duration="57.110" data-track-index="6"></div>
+<div id="frame" class="clip" data-start="0" data-duration="55.510" data-track-index="7">
+  <div id="brandtop">IMPÉRIO DE IDEIAS</div>
+  <div id="prog"><div id="progfill"></div></div>
+</div>
+<div id="ch0" class="clip chap" data-start="0.000" data-duration="7.235" data-track-index="8" style=""><span class="cn">PRÓLOGO</span><span class="cy">1865 — 2013</span></div>
+<div id="ch1" class="clip chap" data-start="7.235" data-duration="13.192" data-track-index="8" style=""><span class="cn">01  PAPEL E BORRACHA</span><span class="cy">1865 — 1991</span></div>
+<div id="ch2" class="clip chap" data-start="20.427" data-duration="11.654" data-track-index="8" style=""><span class="cn">02  A RAINHA</span><span class="cy">1992 — 2007</span></div>
+<div id="ch3" class="clip chap" data-start="32.081" data-duration="9.807" data-track-index="8" style=""><span class="cn">03  A PLATAFORMA</span><span class="cy">2007 — 2011</span></div>
+<div id="ch4" class="clip chap" data-start="41.888" data-duration="13.622" data-track-index="8" style=""><span class="cn">04  A VENDA</span><span class="cy">2013</span></div>
+<div id="capband" data-layout-ignore class="clip" data-start="0" data-duration="57.110" data-track-index="4"></div>
+<div id="c1" class="clip cap" data-start="0.077" data-duration="1.000" data-track-index="9" style=""><span class="w">A</span> <span class="w"><span class="k">Nokia</span>,</span></div>
+<div id="c2" class="clip cap" data-start="1.077" data-duration="1.577" data-track-index="9" style=""><span class="w">rainha</span> <span class="w">dos</span> <span class="w">celulares,</span></div>
+<div id="c3" class="clip cap" data-start="2.654" data-duration="1.650" data-track-index="9" style=""><span class="w">começou</span> <span class="w">fazendo</span> <span class="w"><span class="k">papel</span>.</span></div>
+<div id="c4" class="clip cap" data-start="4.180" data-duration="0.551" data-track-index="9" style=""><span class="w">E</span> <span class="w">a</span> <span class="w"><span class="k">frase</span></span></div>
+<div id="c5" class="clip cap" data-start="4.731" data-duration="0.884" data-track-index="9" style=""><span class="w">da</span> <span class="w">sua</span> <span class="w">queda</span></div>
+<div id="c6" class="clip cap" data-start="5.615" data-duration="1.458" data-track-index="9" style=""><span class="w">veio</span> <span class="w">do</span> <span class="w">próprio</span> <span class="w">chefe.</span></div>
+<div id="c7" class="clip cap" data-start="7.385" data-duration="0.846" data-track-index="9" style=""><span class="w">Finlândia,</span></div>
+<div id="c8" class="clip cap" data-start="8.231" data-duration="2.115" data-track-index="9" style=""><span class="w"><span class="k">1865</span>:</span></div>
+<div id="c9" class="clip cap" data-start="10.346" data-duration="0.846" data-track-index="9" style=""><span class="w">nasce</span> <span class="w">uma</span> <span class="w">fábrica</span></div>
+<div id="c10" class="clip cap" data-start="11.192" data-duration="1.112" data-track-index="9" style=""><span class="w">de</span> <span class="w">celulose.</span></div>
+<div id="c11" class="clip cap" data-start="12.192" data-duration="1.077" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">1967</span>,</span></div>
+<div id="c12" class="clip cap" data-start="13.269" data-duration="1.154" data-track-index="9" style=""><span class="w">se</span> <span class="w">funde</span> <span class="w">com</span> <span class="w">fábricas</span></div>
+<div id="c13" class="clip cap" data-start="14.423" data-duration="1.650" data-track-index="9" style=""><span class="w">de</span> <span class="w">borracha</span> <span class="w">e</span> <span class="w">cabos.</span></div>
+<div id="c14" class="clip cap" data-start="16.038" data-duration="1.347" data-track-index="9" style=""><span class="w">Botas,</span> <span class="w">pneus,</span></div>
+<div id="c15" class="clip cap" data-start="17.385" data-duration="1.577" data-track-index="9" style=""><span class="w">cabos,</span> <span class="w">televisores.</span></div>
+<div id="c16" class="clip cap" data-start="18.962" data-duration="0.576" data-track-index="9" style=""><span class="w">Até</span> <span class="w">que</span> <span class="w">vêm</span></div>
+<div id="c17" class="clip cap" data-start="19.538" data-duration="1.150" data-track-index="9" style=""><span class="w">os</span> <span class="w"><span class="k">prejuízos</span>.</span></div>
+<div id="c18" class="clip cap" data-start="20.577" data-duration="0.961" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">1992</span>,</span></div>
+<div id="c19" class="clip cap" data-start="21.538" data-duration="0.847" data-track-index="9" style=""><span class="w">Jorma</span> <span class="w">Ollila</span></div>
+<div id="c20" class="clip cap" data-start="22.385" data-duration="1.919" data-track-index="9" style=""><span class="w">aposta</span> <span class="w">tudo</span> <span class="w">em</span> <span class="w">telefones.</span></div>
+<div id="c21" class="clip cap" data-start="24.192" data-duration="0.923" data-track-index="9" style=""><span class="w">Em</span> <span class="w">1998,</span></div>
+<div id="c22" class="clip cap" data-start="25.115" data-duration="0.770" data-track-index="9" style=""><span class="w">a</span> <span class="w">Nokia</span> <span class="w">passa</span></div>
+<div id="c23" class="clip cap" data-start="25.885" data-duration="0.884" data-track-index="9" style=""><span class="w">a</span> <span class="w">Motorola:</span></div>
+<div id="c24" class="clip cap" data-start="26.769" data-duration="1.458" data-track-index="9" style=""><span class="w"><span class="k">número</span></span> <span class="w"><span class="k">1</span></span> <span class="w">do</span> <span class="w">mundo.</span></div>
+<div id="c25" class="clip cap" data-start="28.115" data-duration="1.000" data-track-index="9" style=""><span class="w">Em</span> <span class="w">2007,</span></div>
+<div id="c26" class="clip cap" data-start="29.115" data-duration="1.193" data-track-index="9" style=""><span class="w">tem</span> <span class="w">uns</span> <span class="w"><span class="k">40%</span></span></div>
+<div id="c27" class="clip cap" data-start="30.308" data-duration="1.073" data-track-index="9" style=""><span class="w">do</span> <span class="w">mercado.</span></div>
+<div id="c28" class="clip cap" data-start="32.231" data-duration="1.000" data-track-index="9" style=""><span class="w">Mas</span> <span class="w">aqui</span> <span class="w">a</span> <span class="w">história</span></div>
+<div id="c29" class="clip cap" data-start="33.231" data-duration="0.692" data-track-index="9" style=""><span class="w"><span class="k">vira</span>.</span></div>
+<div id="c30" class="clip cap" data-start="33.923" data-duration="1.227" data-track-index="9" style=""><span class="w">Chega</span> <span class="w">o</span> <span class="w">iPhone.</span></div>
+<div id="c31" class="clip cap" data-start="35.038" data-duration="1.000" data-track-index="9" style=""><span class="w">Em</span> <span class="w">2011,</span></div>
+<div id="c32" class="clip cap" data-start="36.038" data-duration="0.847" data-track-index="9" style=""><span class="w">vaza</span> <span class="w">um</span> <span class="w"><span class="k">memorando</span></span></div>
+<div id="c33" class="clip cap" data-start="36.885" data-duration="1.115" data-track-index="9" style=""><span class="w">do</span> <span class="w">novo</span> <span class="w">chefe,</span></div>
+<div id="c34" class="clip cap" data-start="38.000" data-duration="1.073" data-track-index="9" style=""><span class="w">Stephen</span> <span class="w">Elop.</span></div>
+<div id="c35" class="clip cap" data-start="38.962" data-duration="0.884" data-track-index="9" style=""><span class="w">A</span> <span class="w">frase:</span></div>
+<div id="c36" class="clip cap" data-start="39.846" data-duration="0.616" data-track-index="9" style=""><span class="w">estamos</span> <span class="w">numa</span></div>
+<div id="c37" class="clip cap" data-start="40.462" data-duration="1.688" data-track-index="9" style=""><span class="w"><span class="k">plataforma</span></span> <span class="w"><span class="k">em</span></span> <span class="w"><span class="k">chamas</span>.</span></div>
+<div id="c38" class="clip cap" data-start="42.038" data-duration="1.000" data-track-index="9" style=""><span class="w">Em</span> <span class="w">2013,</span></div>
+<div id="c39" class="clip cap" data-start="43.038" data-duration="0.847" data-track-index="9" style=""><span class="w">vende</span> <span class="w">os</span> <span class="w">celulares</span></div>
+<div id="c40" class="clip cap" data-start="43.885" data-duration="1.111" data-track-index="9" style=""><span class="w">à</span> <span class="w"><span class="k">Microsoft</span>.</span></div>
+<div id="c41" class="clip cap" data-start="44.923" data-duration="0.846" data-track-index="9" style=""><span class="w">Num</span> <span class="w">negócio</span> <span class="w">de</span></div>
+<div id="c42" class="clip cap" data-start="45.769" data-duration="1.693" data-track-index="9" style=""><span class="w"><span class="k">5,4</span></span> <span class="w"><span class="k">bilhões</span></span></div>
+<div id="c43" class="clip cap" data-start="47.462" data-duration="0.996" data-track-index="9" style=""><span class="w">de</span> <span class="w">euros.</span></div>
+<div id="c44" class="clip cap" data-start="48.375" data-duration="0.587" data-track-index="9" style=""><span class="w">Ela</span> <span class="w">já</span> <span class="w">trocou</span></div>
+<div id="c45" class="clip cap" data-start="48.962" data-duration="1.346" data-track-index="9" style=""><span class="w">de</span> <span class="w">negócio</span> <span class="w">uma</span> <span class="w">vez.</span></div>
+<div id="c46" class="clip cap" data-start="50.308" data-duration="0.730" data-track-index="9" style=""><span class="w">Não</span> <span class="w">viu</span> <span class="w">a</span> <span class="w">hora</span></div>
+<div id="c47" class="clip cap" data-start="51.038" data-duration="1.266" data-track-index="9" style=""><span class="w">da</span> <span class="w"><span class="k">segunda</span></span> <span class="w"><span class="k">troca</span>.</span></div>
+<div id="c48" class="clip cap" data-start="52.231" data-duration="1.231" data-track-index="9" style=""><span class="w">Que</span> <span class="w">gigante</span> <span class="w">de</span> <span class="w">hoje</span></div>
+<div id="c49" class="clip cap" data-start="53.462" data-duration="0.423" data-track-index="9" style=""><span class="w">está</span> <span class="w">numa</span></div>
+<div id="c50" class="clip cap" data-start="53.885" data-duration="1.573" data-track-index="9" style=""><span class="w"><span class="k">plataforma</span></span> <span class="w"><span class="k">em</span></span> <span class="w"><span class="k">chamas</span>?</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const TOTAL = 57.110;
+tl.fromTo("#progfill",{scaleX:0},{scaleX:1,duration:55.510,ease:"none"},0);
+tl.fromTo("#grain",{backgroundPosition:"0px 0px"},{backgroundPosition:"740440px 523016px",duration:TOTAL,ease:"steps(856)"},0);
+// cena 1
+tl.fromTo("#h-tag",{y:14},{y:0,duration:.6,ease:"expo.out"},0.05);tl.fromTo("#h-2",{scale:1.06},{scale:1,duration:.4,ease:"expo.out"},3.185);
+// cena 2
+tl.fromTo("#t-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},4.130);tl.fromTo("#t-card",{y:90,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},4.230);tl.fromTo("#t-st",{scale:1.5,opacity:0},{scale:1,opacity:1,duration:.25,ease:"power4.out"},6.312);
+// cena 3
+tl.fromTo("#n-l",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},7.335);tl.fromTo("#n-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},8.031);(function(){const o={v:1850};const el=document.getElementById("n-c");tl.to(o,{v:1865,duration:1.4,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},8.031);})();tl.fromTo("#n-svg *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.6,stagger:0.08,ease:"power2.inOut"},8.631);tl.fromTo("#n-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},9.131);
+// cena 4
+tl.fromTo("#f-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},12.142);(function(){const o={v:1950};const el=document.getElementById("f-c");tl.to(o,{v:1967,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},12.142);})();tl.fromTo("#f-1",{y:40,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},12.492);tl.fromTo("#f-2",{y:40,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},14.238);tl.fromTo("#f-3",{y:40,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},14.788);tl.fromTo("#f-ln *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.6,stagger:0.06,ease:"power2.inOut"},15.038);tl.fromTo("#f-n",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.5,ease:"expo.out"},15.338);tl.fromTo("#f-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},15.638);
+// cena 5
+tl.fromTo("#p-1 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.6,stagger:0.06,ease:"power2.inOut"},15.988);tl.fromTo("#p-l1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},16.138);tl.fromTo("#p-2 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.6,stagger:0.06,ease:"power2.inOut"},16.338);tl.fromTo("#p-l2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},16.538);tl.fromTo("#p-3 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.6,stagger:0.06,ease:"power2.inOut"},17.185);tl.fromTo("#p-l3",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},17.385);tl.fromTo("#p-4 *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.6,stagger:0.06,ease:"power2.inOut"},17.723);tl.fromTo("#p-l4",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},17.923);tl.to("#p-1,#p-2,#p-3,#p-4",{opacity:.3,duration:.4,ease:"power2.inOut"},19.292);tl.fromTo("#p-x",{opacity:0,y:-40},{opacity:1,y:0,duration:.35,ease:"power3.in"},19.592);
+// cena 6
+tl.fromTo("#o-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},20.527);tl.fromTo("#o-n .lt",{opacity:.15,filter:"blur(5px)"},{opacity:1,filter:"blur(0px)",duration:.12,stagger:.04},21.438);tl.fromTo("#o-s",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},22.038);tl.fromTo("#o-ph *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.0,stagger:0.03,ease:"power2.inOut"},22.138);tl.fromTo("#o-t",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},23.031);
+// cena 7
+tl.fromTo("#m-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},24.142);tl.fromTo("#m-l1,#m-l2",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},24.392);tl.fromTo("#m-b2",{scaleX:.3},{scaleX:1,duration:1.6,ease:"power2.out"},24.392);tl.fromTo("#m-b1",{scaleX:.2},{scaleX:1,duration:1.9,ease:"power2.inOut"},24.392);tl.fromTo("#m-n",{y:50,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},26.619);tl.fromTo("#m-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},25.092);
+// cena 8
+tl.fromTo("#q-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},28.065);tl.to("#q-arc",{strokeDashoffset:0,duration:1.2,ease:"power2.out"},29.123);(function(){const o={v:0};const el=document.getElementById("q-c");tl.to(o,{v:40,duration:1.2,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)}},29.123);})();tl.fromTo("#q-l",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},29.823);
+// cena 9
+tl.fromTo("#v-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.25},32.181);tl.fromTo("#v-2",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.5,ease:"expo.out"},33.081);tl.to("#v-w",{opacity:0,duration:.2,ease:"power3.in"},33.573);tl.fromTo("#v-ph *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.7,stagger:0.08,ease:"power2.inOut"},33.623);tl.fromTo("#v-i",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},33.823);
+// cena 10
+tl.fromTo("#z0-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},34.988);tl.fromTo("#w-card",{y:140,opacity:0},{y:0,opacity:1,duration:0.7,ease:"expo.out"},36.085);tl.fromTo("#w-st",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:.25,ease:"power4.out"},37.900);
+// cena 11
+tl.fromTo("#z-card",{scale:1.04},{scale:1,duration:.4,ease:"expo.out"},38.912);tl.to("#z-bar",{scaleX:0,duration:.45,ease:"power3.in"},39.496);tl.fromTo("#z-val",{color:"#1B1F27"},{color:"#C2410C",duration:.3},39.996);tl.fromTo("#z-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},39.746);
+// cena 12
+tl.fromTo("#v2-y",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},41.988);tl.fromTo("#v2-a",{y:40,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},42.138);tl.fromTo("#v2-l",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},43.362);tl.fromTo("#v2-ar *",{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:0.5,stagger:0.06,ease:"power2.inOut"},43.500);tl.fromTo("#v2-b",{y:40,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},43.800);
+// cena 13
+tl.fromTo("#e-p",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},44.873);tl.fromTo("#e-n",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},45.569);(function(){const o={v:0};const el=document.getElementById("e-c");tl.to(o,{v:5.44,duration:1.5540000000000034,ease:"power2.out",onUpdate:()=>{el.textContent=o.v.toFixed(2).replace(".",",")}},45.569);})();tl.fromTo("#e-b",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},46.823);tl.fromTo("#e-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},45.969);
+// cena 14
+tl.fromTo("#y-t",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},48.325);tl.fromTo("#y-1",{y:50,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},48.475);tl.fromTo("#y-2",{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.45,ease:"expo.out"},50.208);tl.fromTo("#y-f",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},49.075);
+// cena 15
+tl.fromTo("#q2-1",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.2},52.281);tl.fromTo("#q2-2",{y:50,opacity:0},{y:0,opacity:1,duration:0.5,ease:"expo.out"},53.685);tl.fromTo("#q2-s",{opacity:0,filter:"blur(8px)"},{opacity:1,filter:"blur(0px)",duration:0.3},54.085);
+tl.fromTo("#c1 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},0.077);
+tl.fromTo("#c2 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},1.077);
+tl.fromTo("#c3 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},2.654);
+tl.fromTo("#c4 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},4.180);
+tl.fromTo("#c5 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},4.731);
+tl.fromTo("#c6 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},5.615);
+tl.fromTo("#c7 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},7.385);
+tl.fromTo("#c8 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},8.231);
+tl.fromTo("#c9 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},10.346);
+tl.fromTo("#c10 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},11.192);
+tl.fromTo("#c11 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},12.192);
+tl.fromTo("#c12 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},13.269);
+tl.fromTo("#c13 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},14.423);
+tl.fromTo("#c14 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},16.038);
+tl.fromTo("#c15 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},17.385);
+tl.fromTo("#c16 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},18.962);
+tl.fromTo("#c17 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},19.538);
+tl.fromTo("#c18 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},20.577);
+tl.fromTo("#c19 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},21.538);
+tl.fromTo("#c20 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},22.385);
+tl.fromTo("#c21 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},24.192);
+tl.fromTo("#c22 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},25.115);
+tl.fromTo("#c23 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},25.885);
+tl.fromTo("#c24 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},26.769);
+tl.fromTo("#c25 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},28.115);
+tl.fromTo("#c26 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},29.115);
+tl.fromTo("#c27 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},30.308);
+tl.fromTo("#c28 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},32.231);
+tl.fromTo("#c29 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},33.231);
+tl.fromTo("#c30 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},33.923);
+tl.fromTo("#c31 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},35.038);
+tl.fromTo("#c32 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},36.038);
+tl.fromTo("#c33 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},36.885);
+tl.fromTo("#c34 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},38.000);
+tl.fromTo("#c35 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},38.962);
+tl.fromTo("#c36 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},39.846);
+tl.fromTo("#c37 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},40.462);
+tl.fromTo("#c38 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},42.038);
+tl.fromTo("#c39 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},43.038);
+tl.fromTo("#c40 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},43.885);
+tl.fromTo("#c41 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},44.923);
+tl.fromTo("#c42 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},45.769);
+tl.fromTo("#c43 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},47.462);
+tl.fromTo("#c44 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},48.375);
+tl.fromTo("#c45 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},48.962);
+tl.fromTo("#c46 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},50.308);
+tl.fromTo("#c47 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},51.038);
+tl.fromTo("#c48 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},52.231);
+tl.fromTo("#c49 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},53.462);
+tl.fromTo("#c50 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},53.885);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
