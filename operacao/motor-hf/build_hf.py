@@ -89,6 +89,11 @@ for f in ("BebasNeue-Regular.ttf", "Montserrat-SemiBold.ttf", "Montserrat-Medium
     src = os.path.join(os.environ.get("FONTDIR", "/home/claude/fonts"), f)
     shutil.copy(src, os.path.join(OUT, "assets", "fonts", f))
 shutil.copy(os.path.join(HERE, "grain.png"), os.path.join(OUT, "assets", "grain.png"))
+IMG = os.path.join(PROD, "img")  # imagens de cena (modo filme): copiadas para hf/assets/img
+if os.path.isdir(IMG):
+    os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
+    for f in os.listdir(IMG):
+        if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): shutil.copy(os.path.join(IMG, f), os.path.join(OUT, "assets", "img", f))
 open(os.path.join(OUT, "index.html"), "w").write(page)
 json.dump({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json", "paths": {"assets": "assets"}}, open(os.path.join(OUT, "hyperframes.json"), "w"))
 json.dump({"id": "imperio", "name": "imperio"}, open(os.path.join(OUT, "meta.json"), "w"))
