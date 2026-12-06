@@ -49,7 +49,7 @@ O espectador precisa reconhecer, em até 3 s, uma marca ou produto que ele já c
 
 **Direção visual (estilo premium aprovado)** — ver "Padrões aprovados" em `claude/banco-de-historias.md` e o motor em `claude/motor/`.
 
-**Alterações de calendário:** 24/11 — Samuel Klein suspenso por decisão editorial (série "Caso Klein", Agência Pública, 2021, com acusações de crimes sexuais); Adidas x Puma antecipado para 24/11, Havaianas antecipado para 25/11, Klein movido para 06/12 como BLOQUEADO.
+**Alterações de calendário:** 24/11 — Samuel Klein suspenso por decisão editorial (série "Caso Klein", Agência Pública, 2021, com acusações de crimes sexuais); Adidas x Puma antecipado para 24/11, Havaianas antecipado para 25/11, Klein movido para 06/12 como BLOQUEADO. 06/12 — Klein continua bloqueado: Theranos (prevista para 07/12) antecipada para 06/12 e todos os temas de 07/12 em diante adiantados um dia (31/12 fica a definir).
 
 ## 2. Calendário de publicações — 17h (Brasília), um Reel por dia (Instagram + TikTok via Buffer desde 25/11)
 
@@ -69,32 +69,32 @@ Status inicial de todos: IDEIA (fatos "a verificar" até a pesquisa do dia). Gan
 | 02/12 qua | Nokia: do papel ao celular (e a queda) — **PUBLICADO** (EP10; Buffer IG 6b104ee1dfe8ae83e7a679f2 → https://www.instagram.com/reel/DgdXVXDgv8h/, TikTok 6b104ee2b35ca5c55b235654 → https://tiktok.com/@tiagobtc/video/7714799156115639604; motor HyperFrames) | D, C | A Nokia, rainha dos celulares, começou fazendo papel. (loop: a frase da queda = "estamos numa plataforma em chamas", memorando de Stephen Elop, 2011; "quase sumiu" descartado: a Nokia segue viva em redes) |
 | 03/12 qui | Silvio Santos: de camelô a dono do SBT — **PUBLICADO** (EP11; Buffer IG 6b11a1920d0c71d80677fa3d → https://www.instagram.com/reel/Dgf8IQOCKWR/, TikTok 6b11a1920d0c71d80677faa1 → https://tiktok.com/@tiagobtc/video/7715170176504794388; motor HyperFrames) | A, I | Antes do SBT, Silvio Santos vendia na rua. (loop: o programa nasceu como propaganda = vitrine do Baú da Felicidade) |
 | 04/12 sex | Xerox PARC e a interface gráfica — **PUBLICADO** (EP12; Buffer IG 6b12f456d8e0a5f40b9b3b93 → https://www.instagram.com/reel/Dgig54xNYVr/, TikTok 6b12f4579220c29b36e09ffd → https://www.tiktok.com/@imperiodasideias/video/7715541313231260980; motor HyperFrames, 1º episódio no MODO FILME) | J, F | A Xerox criou o computador do futuro. Quem lucrou foram Apple e Microsoft. (loop: o preço da visita = direito de comprar 100 mil ações da Apple, ~US$ 1 milhão) |
-| 05/12 sáb | Ray Kroc e os irmãos McDonald — **AGENDADO** 17h (EP13; Buffer IG 6b14444a2a341611cd794abd, TikTok 6b14444bd6128a66acc4b892; motor HyperFrames, modo filme) | E, J | O McDonald's leva o nome de dois irmãos. Mas ficou com um vendedor de batedeiras. (loop: o novo nome da lanchonete deles = The Big M; Kroc abre um McDonald's a um quarteirão) |
-| 06/12 dom | Samuel Klein e a Casas Bahia — **BLOQUEADO** (aguarda decisão do Tiago; ver banco). Se continuar bloqueado, usar a próxima história ainda não publicada | I, A | — |
-| 07/12 seg | Theranos | C | Uma startup valendo bilhões… com um produto que não funcionava. |
-| 08/12 ter | LEGO: incêndios e quase falência | D, C | A LEGO quase quebrou. E a salvação foi dizer "não". |
-| 09/12 qua | Companhia Holandesa das Índias Orientais | G, F | A primeira ação da história foi vendida há mais de 400 anos. |
-| 10/12 qui | Varig: ascensão e queda | C, I | A Varig foi o orgulho do Brasil nos céus. Em poucos anos, parou de voar. |
-| 11/12 sex | Airbnb vendendo cereal em 2008 | B | Para não falir, os fundadores do Airbnb venderam caixas de cereal. |
-| 12/12 sáb | Henry Ford: os fracassos antes da Ford | A, C | Antes da Ford, Henry Ford fracassou. Mais de uma vez. |
-| 13/12 dom | Coca-Cola: Asa Candler compra a fórmula | J | A fórmula da Coca-Cola já foi vendida por uma pechincha. |
-| 14/12 seg | Natura: uma lojinha em São Paulo | B, I | A Natura começou numa loja pequena em São Paulo. |
-| 15/12 ter | Sakichi Toyoda: o tear que virou Toyota | B, F | A Toyota começou com um tear. Literalmente. |
-| 16/12 qua | Lamborghini x Ferrari | E | A Lamborghini nasceu de um fabricante de tratores que comprou briga com a Ferrari. (separar lenda de fato) |
-| 17/12 qui | Encol: a construtora que quebrou | C, I | Ela era a maior construtora do Brasil. Deixou milhares de obras pela metade. |
-| 18/12 sex | Jacob Fugger | G, J | O banqueiro que emprestou dinheiro para um imperador — e cobrou. |
-| 19/12 sáb | Sony Walkman | F | Os engenheiros da Sony acharam o Walkman estranho. Virou fenômeno mundial. |
-| 20/12 dom | Garantia, Brahma e Lemann | I, J | Um banco de investimento comprou a Brahma. O resto virou Ambev. |
-| 21/12 seg | IKEA: fósforos, canetas e móveis | B | O fundador da IKEA começou ainda adolescente, vendendo fósforos. |
-| 22/12 ter | Yahoo e o Google | J, C | O Yahoo teve chances de comprar o Google. Não comprou. |
-| 23/12 qua | Bauducco e o panetone no Brasil | I | Um imigrante italiano, uma confeitaria no Brás — e nasceu a Bauducco. |
-| 24/12 qui | A Coca-Cola e o Papai Noel | H | A Coca-Cola não inventou o Papai Noel vermelho. Mas fez algo mais esperto. |
-| 25/12 sex | Milton Hershey: falências antes do chocolate | A, C | O criador da Hershey's quebrou antes de virar o rei do chocolate. |
-| 26/12 sáb | O Boticário: farmácia em Curitiba | B, I | O Boticário começou como uma farmácia de manipulação em Curitiba. |
-| 27/12 dom | Banco Medici | G | O banco que financiou o Renascimento — e o erro que o derrubou. |
-| 28/12 seg | Tupperware e Brownie Wise | H | A Tupperware não vendia nas lojas. Uma vendedora descobriu como vender. |
-| 29/12 ter | Swatch salva a relojoaria suíça | D | Um relógio de plástico, o Swatch, salvou uma indústria de séculos. |
-| 30/12 qua | Embraer | I, D | A Embraer, uma estatal brasileira, virou uma das maiores fabricantes de aviões do mundo. |
-| 31/12 qui | Veuve Clicquot: a viúva do champanhe | G, A | Veuve Clicquot quer dizer "viúva Clicquot". Viúva aos 27 anos, ela mudou o champanhe. |
+| 05/12 sáb | Ray Kroc e os irmãos McDonald — **PUBLICADO** (EP13; Buffer IG 6b14444a2a341611cd794abd → https://www.instagram.com/reel/DglFpTPhkB3/, TikTok 6b14444bd6128a66acc4b892 → https://tiktok.com/@tiagobtc/video/7715912338322361620; motor HyperFrames, modo filme) | E, J | O McDonald's leva o nome de dois irmãos. Mas ficou com um vendedor de batedeiras. (loop: o novo nome da lanchonete deles = The Big M; Kroc abre um McDonald's a um quarteirão) |
+| 06/12 dom | Theranos — **AGENDADO** 17h (EP14; Buffer IG 6b159619d2f760b73387df19, TikTok 6b159619584d9bf481dd97d8; motor HyperFrames, modo filme). Substitui Samuel Klein (BLOQUEADO, aguarda decisão do Tiago) | C | A Forbes calculou que essa mulher tinha US$ 4,5 bilhões. Depois, recalculou: zero. (loop: quem a derrubou tinha um sobrenome conhecido = Tyler Shultz, neto do conselheiro George Shultz) |
+| 07/12 seg | LEGO: incêndios e quase falência | D, C | A LEGO quase quebrou. E a salvação foi dizer "não". |
+| 08/12 ter | Companhia Holandesa das Índias Orientais | G, F | A primeira ação da história foi vendida há mais de 400 anos. |
+| 09/12 qua | Varig: ascensão e queda | C, I | A Varig foi o orgulho do Brasil nos céus. Em poucos anos, parou de voar. |
+| 10/12 qui | Airbnb vendendo cereal em 2008 | B | Para não falir, os fundadores do Airbnb venderam caixas de cereal. |
+| 11/12 sex | Henry Ford: os fracassos antes da Ford | A, C | Antes da Ford, Henry Ford fracassou. Mais de uma vez. |
+| 12/12 sáb | Coca-Cola: Asa Candler compra a fórmula | J | A fórmula da Coca-Cola já foi vendida por uma pechincha. |
+| 13/12 dom | Natura: uma lojinha em São Paulo | B, I | A Natura começou numa loja pequena em São Paulo. |
+| 14/12 seg | Sakichi Toyoda: o tear que virou Toyota | B, F | A Toyota começou com um tear. Literalmente. |
+| 15/12 ter | Lamborghini x Ferrari | E | A Lamborghini nasceu de um fabricante de tratores que comprou briga com a Ferrari. (separar lenda de fato) |
+| 16/12 qua | Encol: a construtora que quebrou | C, I | Ela era a maior construtora do Brasil. Deixou milhares de obras pela metade. |
+| 17/12 qui | Jacob Fugger | G, J | O banqueiro que emprestou dinheiro para um imperador — e cobrou. |
+| 18/12 sex | Sony Walkman | F | Os engenheiros da Sony acharam o Walkman estranho. Virou fenômeno mundial. |
+| 19/12 sáb | Garantia, Brahma e Lemann | I, J | Um banco de investimento comprou a Brahma. O resto virou Ambev. |
+| 20/12 dom | IKEA: fósforos, canetas e móveis | B | O fundador da IKEA começou ainda adolescente, vendendo fósforos. |
+| 21/12 seg | Yahoo e o Google | J, C | O Yahoo teve chances de comprar o Google. Não comprou. |
+| 22/12 ter | Bauducco e o panetone no Brasil | I | Um imigrante italiano, uma confeitaria no Brás — e nasceu a Bauducco. |
+| 23/12 qua | A Coca-Cola e o Papai Noel | H | A Coca-Cola não inventou o Papai Noel vermelho. Mas fez algo mais esperto. |
+| 24/12 qui | Milton Hershey: falências antes do chocolate | A, C | O criador da Hershey's quebrou antes de virar o rei do chocolate. |
+| 25/12 sex | O Boticário: farmácia em Curitiba | B, I | O Boticário começou como uma farmácia de manipulação em Curitiba. |
+| 26/12 sáb | Banco Medici | G | O banco que financiou o Renascimento — e o erro que o derrubou. |
+| 27/12 dom | Tupperware e Brownie Wise | H | A Tupperware não vendia nas lojas. Uma vendedora descobriu como vender. |
+| 28/12 seg | Swatch salva a relojoaria suíça | D | Um relógio de plástico, o Swatch, salvou uma indústria de séculos. |
+| 29/12 ter | Embraer | I, D | A Embraer, uma estatal brasileira, virou uma das maiores fabricantes de aviões do mundo. |
+| 30/12 qua | Veuve Clicquot: a viúva do champanhe | G, A | Veuve Clicquot quer dizer "viúva Clicquot". Viúva aos 27 anos, ela mudou o champanhe. |
+| 31/12 qui | A definir (próxima história do banco ainda não publicada) | — | — |
 
 Equilíbrio: 12 histórias brasileiras, 9 fracassos/quedas, 6 rivalidades/decisões bilionárias, 5 de antes do século XX; nenhum país ou categoria aparece em dias seguidos mais de duas vezes.
