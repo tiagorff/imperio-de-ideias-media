@@ -48,3 +48,21 @@ O Tiago achou o visual "títulos sobre fundo preto" com cara de IA e pediu víde
 **Voz:** Adam Borges (`ZqE9vIHPcrC35dZv0Svu`, biblioteca ElevenLabs), `eleven_v4`, direção mais viva: `[animado, contando um segredo]`, `[intrigado]`, `[tenso, mais rápido]`, `[surpreso]`, `[revelando]`, `[reflexivo]`. A voz Flavio Francisco foi considerada "morta" pelo Tiago (04/12).
 
 **Custo diário estimado:** ~10 imagens × 150 + voz ~1.000 ≈ 2.500 créditos ElevenLabs.
+
+## MODO FILME v2 — imagens GPT Image 2.6 + movimento real (padrão desde 09/12/2026, pedido do Tiago)
+O Tiago aprovou o GPT Image 2.6 e pediu que as imagens "saiam no vídeo com essa qualidade e em movimento". Diagnóstico do modo filme v1: imagens krea-3 a 1K (768×1360) ampliadas ~1,5× na pré-escala e mais 1,1–1,75× pela câmera virtual (≈ 2–2,7× no total, fica mole), cobertas por sombra forte (até 0,96 de preto), `brightness(.55–.8)` e vinheta. A imagem boa ficava escura e borrada.
+
+**Novo fluxo por episódio (tudo pelo conector ElevenLabs, mesmo flow da narração):**
+1. **Imagens:** skill `operacao/skills/imagens-gpt26/SKILL.md` — `gpt-image-2.6-sunburst`, 9:16, 2K, quality high (≈ 454 créditos cada; saída 1152×2048). Uma imagem por fala (11–14). Prompt pelas regras da skill (céu/alto do quadro mais escuro e calmo para os títulos).
+2. **Movimento:** cada imagem vira um clipe de 5 s com `kling-2.6-pro` (≈ 3.500 créditos cada; saída 1080×1920, 24 fps, sem áudio). `creative_add_flow_node` (node_type `video-generation`, model_id `kling-2.6-pro`, `connect_from: [node_id da imagem]` → porta `start_frame`, `model_parameters: {"aspect_ratio":"9:16","duration_secs":5,"generate_audio":false}`), depois **um único** `creative_run_flow_nodes` com todos os nós de vídeo (`estimate_only` antes). Leva ~5–6 min em paralelo. Prompt do clipe: descreva só o MOVIMENTO (câmera + uma ação contínua), não a imagem; termine com "Maintain exact appearance and lighting from the start frame, faces stay hidden, consistent characters, no deformation, no drift, no morphing, no new text, no modern objects."
+3. Baixe os MP4 (`media[].master_url` com a query inteira) para `<producao>/vid/<nome>.mp4` e as imagens para `<producao>/img/` (o `build_hf.py` copia `vid/` para `hf/assets/vid/`).
+4. **Cenas:** use `vclip()` de `exemplo_video.py`. A função de cena retorna `(html, js, media)`: o `<video>` fica na raiz, por baixo da cena (o HyperFrames recusa `<video>` temporizado dentro de outro elemento temporizado). Câmera: só um push lento no wrapper (`#x-cam`, scale 1.0→1.06); o próprio clipe já se move. **Nada de filtro CSS no vídeo** (regra 11 do HyperFrames): para escurecer, use a `.shade`.
+5. **Grade clara:** `.shade` nova (0,62 no topo → 0 no meio → 0,82 na base), sem `brightness()` nas imagens. Falas com mais de 5 s: depois do fim do clipe, corte para a imagem parada do mesmo plano (`shot()` + `cut_in`) com um push curto, ou para o clipe da fala seguinte; não esticar nem congelar o vídeo.
+6. Imagens paradas (cartões, carimbos, capa) continuam como antes; o `check` precisa zerar os erros. Render "looks" com 14 vídeos: medir e registrar (o teste de 4,6 s levou ~40 s).
+
+**Custo por episódio (estimado):** voz ~1.000 + 14 imagens × 454 ≈ 6.400 + 14 clipes × 3.500 ≈ 49.000 → **≈ 56.000 créditos ElevenLabs**. Saldo em 09/12/2026: plano anual com 33.010.000 créditos (renova em 30/11/2027), excedente cobrado: US$ 0.
+
+**REGRA DE CUSTO (pedido do Tiago, 09/12/2026): só créditos da ElevenLabs.**
+- Antes das gerações pagas, chame `account_get_usage` e some os `estimate_only`. Se créditos restantes (`character_limit − character_count`) não cobrirem o episódio, ou se `current_overage` for diferente de 0, NÃO gere os clipes: faça o episódio com as imagens paradas (modo filme v1, câmera virtual) e avise. Nunca compre créditos, nunca ative cobrança por uso, nunca mude de plano.
+- Não use Higgsfield, Metricool, HeyGen (TTS, música, cloud render, Studio Pro), nenhuma API paga nem nenhum outro serviço que cobre. Buffer (plano gratuito), GitHub e HyperFrames local são gratuitos.
+- Seedance 2.5 em 1080p custa ~51.700 créditos por clipe de 5 s (720p ~23.100): não usar. Kling 2.6 Pro é o padrão.

@@ -38,7 +38,10 @@ for k, fn in enumerate(M.SCENES, start=1):
     b = TOTAL if k == n else L[k + 1][0] - .1
     if a >= TOTAL: break
     ctx.a, ctx.b, ctx.i = a, min(b, TOTAL), k
-    h, j = fn(ctx)
+    r = fn(ctx); h, j = r[0], r[1]
+    # 3º item opcional: mídia de raiz (ex.: <video> do clipe animado). O HyperFrames não aceita <video> temporizado
+    # dentro de outro elemento temporizado, então o vídeo fica fora da cena, por baixo dela (a cena é transparente).
+    if len(r) > 2 and r[2]: scene_html.append(r[2])
     scene_html.append(ctx.clip(f"s{k}", a, min(b, TOTAL), h, cls="scene", track=1))
     scene_js.append(f"// cena {k}\n" + j)
 
@@ -94,6 +97,11 @@ if os.path.isdir(IMG):
     os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
     for f in os.listdir(IMG):
         if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")): shutil.copy(os.path.join(IMG, f), os.path.join(OUT, "assets", "img", f))
+VID = os.path.join(PROD, "vid")  # clipes animados (imagem → vídeo, Kling via ElevenLabs): copiados para hf/assets/vid
+if os.path.isdir(VID):
+    os.makedirs(os.path.join(OUT, "assets", "vid"), exist_ok=True)
+    for f in os.listdir(VID):
+        if f.lower().endswith((".mp4", ".webm", ".mov")): shutil.copy(os.path.join(VID, f), os.path.join(OUT, "assets", "vid", f))
 open(os.path.join(OUT, "index.html"), "w").write(page)
 json.dump({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json", "paths": {"assets": "assets"}}, open(os.path.join(OUT, "hyperframes.json"), "w"))
 json.dump({"id": "imperio", "name": "imperio"}, open(os.path.join(OUT, "meta.json"), "w"))

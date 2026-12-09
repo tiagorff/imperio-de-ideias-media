@@ -17,7 +17,7 @@ O mesmo gerador (**Images 2.6** da OpenAI) está disponível no conector **Eleve
 
 ## Status
 
-**EM TESTE (09/12/2026).** O padrão do modo filme continua `krea-3` até o Tiago aprovar a comparação. Imagem de teste: `operacao/skills/imagens-gpt26/teste/` (mesma cena do EP16, krea-3 × GPT Image 2.6).
+**APROVADA pelo Tiago em 09/12/2026 — é o padrão de imagens do modo filme** (substitui o krea-3). As imagens também viram clipes de 5 s com o Kling 2.6 Pro: fluxo completo e regra de custo em `operacao/motor-hf/LEIA-ME.md` (seção MODO FILME v2). Testes em `teste/` (mesma cena do EP16: krea-3 × GPT Image 2.6, clipe Kling e comparação em vídeo).
 
 ## Como gerar (ElevenLabs)
 

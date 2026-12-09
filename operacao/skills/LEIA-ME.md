@@ -7,7 +7,7 @@ Ficaram de fora: Remotion (licença paga para empresas com mais de 3 funcionári
 |---|---|---|---|
 | `hyperframes/`, `hyperframes-cli/`, `hyperframes-registry/`, `style-sampling/` | github.com/heygen-com/hyperframes | Apache 2.0 | Montar as cenas em HTML/CSS + GSAP e renderizar em MP4 (CLI `npx -y hyperframes@0.9.104`) |
 | `impeccable/` | github.com/pbakaus/impeccable | Apache 2.0 | Direção de design: tipografia, hierarquia, contraste e crítica (ler `reference/craft-floor.md` e `reference/typeset.md`) |
-| `imagens-gpt26/` | adaptada em 09/12/2026 da skill `gpt-image2-ratos` (canal Ratos de IA), enviada pelo Tiago | — (regras de prompt; geração pelo conector ElevenLabs) | **EM TESTE**: imagens do modo filme com o GPT Image 2.6 (`gpt-image-2.6-sunburst`, 9:16, 2K). A original (OAuth do ChatGPT + proxy `openai-oauth`) não roda na nuvem e não foi instalada. O padrão continua krea-3 até o Tiago aprovar a comparação em `imagens-gpt26/teste/` |
+| `imagens-gpt26/` | adaptada em 09/12/2026 da skill `gpt-image2-ratos` (canal Ratos de IA), enviada pelo Tiago | — (regras de prompt; geração pelo conector ElevenLabs) | **APROVADA (09/12)**: padrão de imagens do modo filme com o GPT Image 2.6 (`gpt-image-2.6-sunburst`, 9:16, 2K), animadas com o Kling 2.6 Pro (ver `motor-hf/LEIA-ME.md`, MODO FILME v2). A original (OAuth do ChatGPT + proxy `openai-oauth`) não roda na nuvem e não foi instalada |
 | `taste-skill/` | github.com/Leonxlnx/taste-skill (sem a pasta `assets/`, de 38 MB) | MIT | Evitar a "cara de IA": uma ideia por tela, ritmo, contenção (ler `SKILL.md`, seção House rules) |
 
 ## Como a rotina diária usa (resumo obrigatório)
