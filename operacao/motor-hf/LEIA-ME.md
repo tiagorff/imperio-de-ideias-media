@@ -67,3 +67,6 @@ O Tiago aprovou o GPT Image 2.6 e pediu que as imagens "saiam no vídeo com essa
 - Antes das gerações pagas, chame `account_get_usage` e some os `estimate_only`. Se créditos restantes (`character_limit − character_count`) não cobrirem o episódio, ou se `current_overage` for diferente de 0, NÃO gere os clipes: faça o episódio com as imagens paradas (modo filme v1, câmera virtual) e avise. Nunca compre créditos, nunca ative cobrança por uso, nunca mude de plano.
 - Não use Higgsfield, Metricool, HeyGen (TTS, música, cloud render, Studio Pro), nenhuma API paga nem nenhum outro serviço que cobre. Buffer (plano gratuito), GitHub e HyperFrames local são gratuitos.
 - Seedance 2.5 em 1080p custa ~51.700 créditos por clipe de 5 s (720p ~23.100): não usar. Kling 2.6 Pro é o padrão.
+
+**Render longo (aprendido no EP19, 11/12/2026):** com 14 clipes o render "looks" leva ≈ 11 min, mais que o limite de 10 min de uma chamada de shell. Em segundo plano comum o HyperFrames se cancela (`render_cancelled_parent_exited`). Use:
+`setsid bash -c "DO_NOT_TRACK=1 HYPERFRAMES_RENDER_DETACHED=1 ~/.npm/_npx/<hash>/node_modules/.bin/hyperframes render --quality looks -o ../video_mudo.mp4 > /tmp/render.log 2>&1; echo EXIT \$? >> /tmp/render.log" < /dev/null > /dev/null 2>&1 & disown` e acompanhe o log até aparecer `EXIT 0`.
