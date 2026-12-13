@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Bebas";src:url(assets/fonts/BebasNeue-Regular.ttf)}
+@font-face{font-family:"MontSB";src:url(assets/fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:"MontMD";src:url(assets/fonts/Montserrat-Medium.ttf)}
+@font-face{font-family:"MontXB";src:url(assets/fonts/Montserrat-ExtraBold.ttf)}
+/* Tokens do estilo premium aprovado (Império de Ideias) */
+:root{
+  --bg0:#07090F; --bg1:#0E1320; --gold:#FBBF24; --orange:#FF6B35; --ink:#F9FAFB; --blue:#3B82F6;
+  --mut:#9CA3AF; --line:#263042; --paper:#ECE6D8; --paper2:#DED6C4; --pink:#1B1F27;
+  /* área segura comum a Reels/TikTok/Shorts em 1080x1920: y 288–1248, x 120–888 (trilho de ações à direita) */
+  --safe-top:288px; --safe-bottom:1248px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg0)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg0);font-family:"MontSB"}
+.scene{position:absolute;inset:0}
+.bg{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 50%,var(--bg0) 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#16233A 1px,transparent 1px),linear-gradient(90deg,#16233A 1px,transparent 1px);background-size:60px 60px;opacity:.45}
+.abs{position:absolute;left:120px;width:768px;text-align:center} /* coluna segura: x 120–888 */
+.bebas{font-family:"Bebas";line-height:.95;letter-spacing:.04em}
+.kicker{font-family:"MontSB";font-size:26px;letter-spacing:6px;color:var(--gold)}
+.gold{color:var(--gold)} .orange{color:var(--orange)} .ink{color:var(--ink)} .mut{color:var(--mut)}
+.shadow{text-shadow:0 4px 18px rgba(0,0,0,.6)}
+/* cartão de documento (papel) com tarja */
+.card{position:absolute;background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.55);color:var(--pink)}
+.card .meta{font-family:"MontSB";font-size:21px;letter-spacing:3px;color:#6B6455}
+.card hr{border:0;border-top:2px solid #B8AE98;margin:14px 0 18px}
+.redact{position:absolute;background:#0B0D12;border-radius:4px;transform-origin:right center}
+/* moldura fixa */
+#grain{position:absolute;inset:-300px;background:url(assets/grain.png);opacity:.09;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+#brandtop{position:absolute;top:178px;width:1080px;text-align:center;font-size:24px;letter-spacing:6px;color:rgba(249,250,251,.6)}
+#prog{position:absolute;top:236px;left:80px;width:920px;height:4px;border-radius:2px;background:rgba(249,250,251,.16)}
+#progfill{position:absolute;inset:0;background:var(--gold);border-radius:2px;transform-origin:left center}
+.chap{position:absolute;top:266px;left:80px;width:920px;font-size:24px;letter-spacing:5px}
+.chap .cn{color:var(--gold)} .chap .cy{position:absolute;right:0;color:var(--mut)}
+/* legendas: base da área segura, sem caixa, palavra-chave dourada */
+#capband{position:absolute;left:0;top:1080px;width:1080px;height:260px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 55%,rgba(0,0,0,0))}
+.cap{position:absolute;top:1140px;left:120px;width:768px;text-align:center;font-family:"MontSB";font-size:56px;line-height:1.15;color:var(--ink);text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.cap .k{color:var(--gold)}
+.cap .w{display:inline-block}
+
+.shot{position:absolute;inset:0;overflow:hidden}
+.shot img{position:absolute;left:0;top:0;width:1188px;height:2112px;max-width:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.62) 0%,rgba(5,6,10,.18) 24%,rgba(5,6,10,0) 40%,rgba(5,6,10,0) 52%,rgba(5,6,10,.55) 70%,rgba(5,6,10,.82) 100%)}
+.vwrap{position:absolute;inset:0;overflow:hidden}
+.vwrap video{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.leak{position:absolute;inset:-20%;background:radial-gradient(ellipse at 85% 30%,rgba(255,140,60,.55),rgba(255,107,53,0) 55%);mix-blend-mode:screen;opacity:0}
+.flash{position:absolute;inset:0;background:#FFF6E6;opacity:0}
+.ttl{position:absolute;left:120px;width:768px;text-align:center;font-family:Bebas;letter-spacing:.04em;line-height:.95;color:#F9FAFB;text-shadow:0 6px 30px rgba(0,0,0,.9);white-space:nowrap}
+.tag{position:absolute;left:120px;width:768px;text-align:center;font-family:MontSB;font-size:28px;letter-spacing:4px;color:#F9FAFB;text-shadow:0 2px 12px rgba(0,0,0,.95);white-space:nowrap}
+.note{position:absolute;left:120px;width:768px;text-align:center;font-family:MontMD;font-size:28px;line-height:1.3;color:#E5E7EB;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.stamp{position:absolute;border:8px solid #F9FAFB;border-radius:10px;color:#F9FAFB;font-family:Bebas;font-size:110px;letter-spacing:6px;padding:0 26px;line-height:1.05;white-space:nowrap;background:rgba(5,6,10,.4)}
+.paper{background:linear-gradient(180deg,#F3EBDD,#E6DCC8);border-radius:6px;padding:24px 34px;box-shadow:0 30px 60px rgba(0,0,0,.65)}
+.ptag{font-family:MontXB;font-size:30px;color:#1B1F27;letter-spacing:2px;white-space:nowrap}
+.redact{position:absolute;background:#0B0D12;border-radius:4px;transform-origin:right center}
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="56.920" data-width="1080" data-height="1920">
+<div id="a-ph" class="clip" data-start="0.000" data-duration="4.506" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/capa.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="a-w" class="vwrap" style="z-index:0"><div id="a-cam" style="position:absolute;inset:0"><video id="a-v" class="clip" data-start="0.000" data-duration="4.506" data-track-index="0" muted playsinline src="assets/vid/capa.mp4"></video></div></div>
+<div id="s1" class="clip scene" data-start="0.000" data-duration="4.506" data-track-index="1" style=""><div class="shade"></div><div id="a-lk" class="leak"></div><div id="a-fl" class="flash"></div>
+<div style="position:absolute;left:0;top:260px;width:1080px;height:860px;background:radial-gradient(ellipse at 50% 50%,rgba(5,6,10,.66) 0%,rgba(5,6,10,.38) 55%,rgba(5,6,10,0) 80%)"></div>
+<div class="tag" style="top:312px;opacity:.9">SÃO PAULO, 1970 · DRAMATIZAÇÃO</div>
+<div id="a-t1" class="ttl" style="top:360px;font-size:230px;letter-spacing:.06em">NATURA</div>
+<div id="a-t2" class="ttl" style="top:600px;font-size:120px;color:#FBBF24">COMPROU A AVON</div>
+<div id="a-t3" class="note" style="top:740px">uma gigante de 130 anos</div>
+<div style="position:absolute;left:250px;top:830px;width:580px;rotate:-3deg"><div id="a-card" class="paper" style="padding:18px 28px">
+<div class="ptag" style="text-align:center">MAS TUDO COMEÇOU COM:</div>
+<div style="position:relative;height:90px;margin-top:8px"><div id="a-red" class="redact" data-layout-ignore style="left:0;top:0;width:524px;height:90px"></div></div></div></div></div>
+<div id="b-ph" class="clip" data-start="4.506" data-duration="4.194" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/porta.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="b-w" class="vwrap" style="z-index:0"><div id="b-cam" style="position:absolute;inset:0"><video id="b-v" class="clip" data-start="4.506" data-duration="4.194" data-track-index="0" muted playsinline src="assets/vid/porta.mp4"></video></div></div>
+<div id="s2" class="clip scene" data-start="4.506" data-duration="4.194" data-track-index="1" style=""><div class="shade"></div><div id="b-lk" class="leak"></div><div id="b-fl" class="flash"></div>
+<div id="b-t" class="ttl" style="top:340px;font-size:120px">UMA DECISÃO</div>
+<div id="b-t2" class="ttl" style="top:460px;font-size:150px;color:#FBBF24">ESTRANHA</div><div style="position:absolute;left:190px;top:680px;width:700px;rotate:-2deg"><div id="b-card" class="paper"><div class="ptag">A DECISÃO SOBRE A LOJA:</div>
+<div style="position:relative;height:130px;margin-top:12px"><div id="b-red" class="redact" data-layout-ignore style="left:0;top:0;width:640px;height:130px"></div></div></div></div></div>
+<div id="c-ph" class="clip" data-start="8.700" data-duration="4.900" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/laboratorio.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="c-w" class="vwrap" style="z-index:0"><div id="c-cam" style="position:absolute;inset:0"><video id="c-v" class="clip" data-start="8.700" data-duration="4.900" data-track-index="0" muted playsinline src="assets/vid/laboratorio.mp4"></video></div></div>
+<div id="s3" class="clip scene" data-start="8.700" data-duration="6.720" data-track-index="1" style=""><div class="shot" id="c9" style="opacity:0"><img id="c9-i" src="assets/img/laboratorio.jpg"></div><div class="shade"></div><div id="c-lk" class="leak"></div><div id="c-fl" class="flash"></div>
+<div id="c-tg" class="tag" style="top:330px">SÃO PAULO</div>
+<div id="c-y" class="ttl" style="top:380px;font-size:210px;color:#FBBF24"><span id="c-yn">1960</span></div>
+<div id="c-n" class="ttl" style="top:610px;font-size:130px"><span class="l" style="display:inline-block">L</span><span class="l" style="display:inline-block">U</span><span class="l" style="display:inline-block">I</span><span class="l" style="display:inline-block">Z</span><span class="l" style="display:inline-block">&nbsp;</span><span class="l" style="display:inline-block">S</span><span class="l" style="display:inline-block">E</span><span class="l" style="display:inline-block">A</span><span class="l" style="display:inline-block">B</span><span class="l" style="display:inline-block">R</span><span class="l" style="display:inline-block">A</span></div>
+<div id="c-s" class="note" style="top:770px">27 anos · vira sócio de um<br>laboratório de cosméticos</div></div>
+<div id="d-ph" class="clip" data-start="15.420" data-duration="4.900" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/borracharia.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="d-w" class="vwrap" style="z-index:0"><div id="d-cam" style="position:absolute;inset:0"><video id="d-v" class="clip" data-start="15.420" data-duration="4.900" data-track-index="0" muted playsinline src="assets/vid/borracharia.mp4"></video></div></div>
+<div id="s4" class="clip scene" data-start="15.420" data-duration="5.440" data-track-index="1" style=""><div class="shot" id="d9" style="opacity:0"><img id="d9-i" src="assets/img/borracharia.jpg"></div><div class="shade"></div><div id="d-lk" class="leak"></div><div id="d-fl" class="flash"></div>
+<div id="d-y" class="tag" style="top:330px">1970 · A PRIMEIRA LOJA</div>
+<div id="d-t" class="ttl" style="top:380px;font-size:140px;color:#FBBF24">RUA OSCAR FREIRE</div>
+<div id="d-s" class="ttl" style="top:560px;font-size:68px">ANTES, UMA BORRACHARIA</div>
+<div id="d-n" class="note" style="top:650px">segundo o próprio Seabra</div></div>
+<div id="e-ph" class="clip" data-start="20.860" data-duration="4.160" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/conversa.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="e-w" class="vwrap" style="z-index:0"><div id="e-cam" style="position:absolute;inset:0"><video id="e-v" class="clip" data-start="20.860" data-duration="4.160" data-track-index="0" muted playsinline src="assets/vid/conversa.mp4"></video></div></div>
+<div id="s5" class="clip scene" data-start="20.860" data-duration="4.160" data-track-index="1" style=""><div class="shade"></div><div id="e-lk" class="leak"></div><div id="e-fl" class="flash"></div>
+<div id="e-t" class="ttl" style="top:340px;font-size:100px">CADA VENDA,</div>
+<div id="e-t2" class="ttl" style="top:440px;font-size:130px;color:#FBBF24">UMA CONVERSA</div>
+<div id="e-q1" class="ttl" style="top:360px;font-size:100px">MAS UMA LOJA</div>
+<div id="e-q2" class="ttl" style="top:470px;font-size:150px">TEM LIMITE</div></div>
+<div id="f-ph" class="clip" data-start="25.020" data-duration="4.760" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/vazia.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="f-w" class="vwrap" style="z-index:0"><div id="f-cam" style="position:absolute;inset:0"><video id="f-v" class="clip" data-start="25.020" data-duration="4.760" data-track-index="0" muted playsinline src="assets/vid/vazia.mp4"></video></div></div>
+<div id="s6" class="clip scene" data-start="25.020" data-duration="4.760" data-track-index="1" style=""><div class="shade"></div><div id="f-lk" class="leak"></div><div id="f-fl" class="flash"></div>
+<div style="position:absolute;left:150px;top:330px;width:740px;rotate:-1.5deg"><div id="f-card" class="paper">
+<div style="font-family:MontXB;font-size:40px;line-height:1.25;color:#1B1F27">“Não era sustentável vivermos da lojinha e das conferências”</div>
+<div style="font-family:MontSB;font-size:28px;color:#374151;margin-top:14px">— Luiz Seabra, ao NeoFeed (2025)</div></div></div>
+<div id="f-t" class="ttl" style="top:700px;font-size:130px;color:#FBBF24">FALTAVA ESCALA</div></div>
+<div id="i-ph" class="clip" data-start="29.780" data-duration="2.100" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/chave.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="i-w" class="vwrap" style="z-index:0"><div id="i-cam" style="position:absolute;inset:0"><video id="i-v" class="clip" data-start="29.780" data-duration="2.100" data-track-index="0" muted playsinline src="assets/vid/chave.mp4"></video></div></div>
+<div id="s7" class="clip scene" data-start="29.780" data-duration="2.100" data-track-index="1" style=""><div class="shade"></div><div id="i-lk" class="leak"></div><div id="i-fl" class="flash"></div>
+<div id="i-t" class="ttl" style="top:340px;font-size:110px">E AQUI</div>
+<div id="i-t2" class="ttl" style="top:450px;font-size:130px;color:#FBBF24">A HISTÓRIA VIRA</div><div style="position:absolute;left:190px;top:660px;width:700px;rotate:-2deg"><div id="i-card" class="paper"><div class="ptag">A DECISÃO SOBRE A LOJA:</div>
+<div style="position:relative;height:130px;margin-top:12px"><div id="i-red" class="redact" data-layout-ignore style="left:0;top:0;width:640px;height:130px"></div></div></div></div></div>
+<div id="j-ph" class="clip" data-start="31.880" data-duration="4.700" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/campainha.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="j-w" class="vwrap" style="z-index:0"><div id="j-cam" style="position:absolute;inset:0"><video id="j-v" class="clip" data-start="31.880" data-duration="4.700" data-track-index="0" muted playsinline src="assets/vid/campainha.mp4"></video></div></div>
+<div id="s8" class="clip scene" data-start="31.880" data-duration="4.700" data-track-index="1" style=""><div class="shade"></div><div id="j-lk" class="leak"></div><div id="j-fl" class="flash"></div>
+<div id="j-y" class="ttl" style="top:330px;font-size:150px">1974</div><div style="position:absolute;left:190px;top:500px;width:700px;rotate:-2deg"><div id="j-card" class="paper"><div class="ptag">A DECISÃO SOBRE A LOJA:</div>
+<div style="position:relative;height:130px;margin-top:12px"><div data-layout-ignore style="font-family:Bebas;font-size:110px;line-height:1.1;color:#7F1D1D;letter-spacing:.06em;white-space:nowrap;text-align:center;width:632px">FECHOU A LOJA</div><div id="j-red" class="redact" data-layout-ignore style="left:0;top:0;width:640px;height:130px"></div></div></div></div>
+<div id="j-s" class="ttl" style="top:780px;font-size:96px;color:#FF6B35">E VAI DE PORTA EM PORTA</div></div>
+<div id="k-ph" class="clip" data-start="36.580" data-duration="1.680" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/sala.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="k-w" class="vwrap" style="z-index:0"><div id="k-cam" style="position:absolute;inset:0"><video id="k-v" class="clip" data-start="36.580" data-duration="1.680" data-track-index="0" muted playsinline src="assets/vid/sala.mp4"></video></div></div>
+<div id="s9" class="clip scene" data-start="36.580" data-duration="1.680" data-track-index="1" style=""><div class="shade"></div><div id="k-lk" class="leak"></div><div id="k-fl" class="flash"></div>
+<div id="k-t" class="ttl" style="top:350px;font-size:150px;color:#FBBF24">VENDA DIRETA</div>
+<div id="k-s" class="ttl" style="top:520px;font-size:100px">COMO A AVON</div></div>
+<div id="l-ph" class="clip" data-start="38.260" data-duration="3.240" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/bairros.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="l-w" class="vwrap" style="z-index:0"><div id="l-cam" style="position:absolute;inset:0"><video id="l-v" class="clip" data-start="38.260" data-duration="3.240" data-track-index="0" muted playsinline src="assets/vid/bairros.mp4"></video></div></div>
+<div id="s10" class="clip scene" data-start="38.260" data-duration="3.240" data-track-index="1" style=""><div class="shade"></div><div id="l-lk" class="leak"></div><div id="l-fl" class="flash"></div>
+<div id="l-tg" class="ttl" style="top:330px;font-size:110px">2009</div>
+<div id="l-v" class="ttl" style="top:460px;font-size:170px;color:#FBBF24"><span id="l-n">0</span></div>
+<div id="l-s" class="ttl" style="top:650px;font-size:90px">CONSULTORAS</div>
+<div id="l-nt" class="note" style="top:760px">segundo a Natura</div></div>
+<div id="m-ph" class="clip" data-start="41.500" data-duration="4.900" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/assinatura.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="m-w" class="vwrap" style="z-index:0"><div id="m-cam" style="position:absolute;inset:0"><video id="m-v" class="clip" data-start="41.500" data-duration="4.900" data-track-index="0" muted playsinline src="assets/vid/assinatura.mp4"></video></div></div>
+<div id="s11" class="clip scene" data-start="41.500" data-duration="5.640" data-track-index="1" style=""><div class="shot" id="m9" style="opacity:0"><img id="m9-i" src="assets/img/assinatura.jpg"></div><div class="shade"></div><div id="m-lk" class="leak"></div><div id="m-fl" class="flash"></div>
+<div id="m-tg" class="tag" style="top:320px">JANEIRO DE 2020</div>
+<div id="m-t" class="ttl" style="top:370px;font-size:110px">A NATURA COMPRA</div>
+<div id="m-t2" class="ttl" style="top:480px;font-size:150px;color:#FBBF24">A AVON</div>
+<div id="m-v" class="ttl" style="top:660px;font-size:110px">≈ US$ <span id="m-n">0</span> BILHÕES</div>
+<div id="m-s" class="note" style="top:790px">pagos em ações</div></div>
+<div id="n-ph" class="clip" data-start="47.140" data-duration="3.310" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/armazem.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="n-w" class="vwrap" style="z-index:0"><div id="n-cam" style="position:absolute;inset:0"><video id="n-v" class="clip" data-start="47.140" data-duration="3.310" data-track-index="0" muted playsinline src="assets/vid/armazem.mp4"></video></div></div>
+<div id="s12" class="clip scene" data-start="47.140" data-duration="3.310" data-track-index="1" style=""><div class="shade"></div><div id="n-lk" class="leak"></div><div id="n-fl" class="flash"></div>
+<div id="n-t" class="ttl" style="top:340px;font-size:90px">NASCE O</div>
+<div id="n-v" class="ttl" style="top:430px;font-size:190px;color:#FBBF24">4º MAIOR</div>
+<div id="n-s" class="ttl" style="top:640px;font-size:72px">GRUPO DE BELEZA DO MUNDO</div>
+<div id="n-nt" class="note" style="top:740px">entre os grupos só de beleza (Natura &amp;Co)</div></div>
+<div id="o-ph" class="clip" data-start="50.450" data-duration="4.900" data-track-index="4" style="position:absolute;inset:0;z-index:0;overflow:hidden"><img src="assets/img/saida.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover"></div><div id="o-w" class="vwrap" style="z-index:0"><div id="o-cam" style="position:absolute;inset:0"><video id="o-v" class="clip" data-start="50.450" data-duration="4.900" data-track-index="0" muted playsinline src="assets/vid/saida.mp4"></video></div></div>
+<div id="s13" class="clip scene" data-start="50.450" data-duration="6.470" data-track-index="1" style=""><div class="shot" id="o9" style="opacity:0"><img id="o9-i" src="assets/img/saida.jpg"></div><div class="shade"></div><div id="o-lk" class="leak"></div><div id="o-fl" class="flash"></div>
+<div id="o-q1" class="ttl" style="top:360px;font-size:100px">CRESCER, ÀS VEZES,</div>
+<div id="o-q2" class="ttl" style="top:470px;font-size:130px;color:#FBBF24">É SAIR DA VITRINE</div>
+<div id="o-p1" class="ttl" style="top:360px;font-size:100px">VOCÊ FECHARIA</div>
+<div id="o-p2" class="ttl" style="top:470px;font-size:150px;color:#FBBF24">A SUA LOJA?</div>
+<div id="o-b" class="tag" style="top:1060px;font-size:28px;letter-spacing:8px;opacity:0">IMPÉRIO DE IDEIAS</div></div>
+<div id="vig" data-layout-ignore class="clip" data-start="0" data-duration="56.920" data-track-index="5"></div>
+<div id="grain" data-layout-ignore class="clip" data-start="0" data-duration="56.920" data-track-index="6"></div>
+<div id="frame" class="clip" data-start="0" data-duration="55.320" data-track-index="7">
+  <div id="brandtop">IMPÉRIO DE IDEIAS</div>
+  <div id="prog"><div id="progfill"></div></div>
+</div>
+<div id="ch0" class="clip chap" data-start="0.000" data-duration="8.650" data-track-index="8" style=""><span class="cn">PRÓLOGO</span><span class="cy">NATURA</span></div>
+<div id="ch1" class="clip chap" data-start="8.650" data-duration="12.160" data-track-index="8" style=""><span class="cn">01  A LOJINHA</span><span class="cy">1970</span></div>
+<div id="ch2" class="clip chap" data-start="20.810" data-duration="11.020" data-track-index="8" style=""><span class="cn">02  O LIMITE</span><span class="cy">SÃO PAULO</span></div>
+<div id="ch3" class="clip chap" data-start="31.830" data-duration="9.620" data-track-index="8" style=""><span class="cn">03  A VIRADA</span><span class="cy">1974</span></div>
+<div id="ch4" class="clip chap" data-start="41.450" data-duration="13.870" data-track-index="8" style=""><span class="cn">04  A COMPRA</span><span class="cy">2020</span></div>
+<div id="capband" data-layout-ignore class="clip" data-start="0" data-duration="56.920" data-track-index="4"></div>
+<div id="c1" class="clip cap" data-start="0.075" data-duration="1.845" data-track-index="9" style=""><span class="w">A</span> <span class="w"><span class="k">Natura</span></span> <span class="w">comprou</span> <span class="w">a</span> <span class="w"><span class="k">Avon</span>,</span></div>
+<div id="c2" class="clip cap" data-start="1.920" data-duration="0.760" data-track-index="9" style=""><span class="w">uma</span> <span class="w">gigante</span></div>
+<div id="c3" class="clip cap" data-start="2.680" data-duration="1.710" data-track-index="9" style=""><span class="w">de</span> <span class="w"><span class="k">130</span></span> <span class="w"><span class="k">anos</span>.</span></div>
+<div id="c4" class="clip cap" data-start="4.606" data-duration="0.994" data-track-index="9" style=""><span class="w">Mas</span> <span class="w">tudo</span> <span class="w">começou</span></div>
+<div id="c5" class="clip cap" data-start="5.600" data-duration="1.413" data-track-index="9" style=""><span class="w">com</span> <span class="w">uma</span> <span class="w">decisão</span> <span class="w"><span class="k">estranha</span></span></div>
+<div id="c6" class="clip cap" data-start="7.013" data-duration="1.857" data-track-index="9" style=""><span class="w">sobre</span> <span class="w">a</span> <span class="w">própria</span> <span class="w"><span class="k">loja</span>.</span></div>
+<div id="c7" class="clip cap" data-start="8.800" data-duration="2.080" data-track-index="9" style=""><span class="w"><span class="k">1969</span>.</span></div>
+<div id="c8" class="clip cap" data-start="10.880" data-duration="0.827" data-track-index="9" style=""><span class="w"><span class="k">Luiz</span></span> <span class="w"><span class="k">Seabra</span>,</span></div>
+<div id="c9" class="clip cap" data-start="11.707" data-duration="1.253" data-track-index="9" style=""><span class="w">de</span> <span class="w">27</span> <span class="w">anos,</span></div>
+<div id="c10" class="clip cap" data-start="12.960" data-duration="0.840" data-track-index="9" style=""><span class="w">vira</span> <span class="w">sócio</span> <span class="w">de</span> <span class="w">um</span></div>
+<div id="c11" class="clip cap" data-start="13.800" data-duration="1.790" data-track-index="9" style=""><span class="w">laboratório</span> <span class="w">de</span> <span class="w">cosméticos.</span></div>
+<div id="c12" class="clip cap" data-start="15.520" data-duration="0.880" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">1970</span>,</span></div>
+<div id="c13" class="clip cap" data-start="16.400" data-duration="0.840" data-track-index="9" style=""><span class="w">abre</span> <span class="w">uma</span> <span class="w">lojinha</span></div>
+<div id="c14" class="clip cap" data-start="17.240" data-duration="1.360" data-track-index="9" style=""><span class="w">na</span> <span class="w"><span class="k">Rua</span></span> <span class="w"><span class="k">Oscar</span></span> <span class="w"><span class="k">Freire</span>,</span></div>
+<div id="c15" class="clip cap" data-start="18.600" data-duration="1.080" data-track-index="9" style=""><span class="w">onde</span> <span class="w">antes</span> <span class="w">funcionava</span></div>
+<div id="c16" class="clip cap" data-start="19.680" data-duration="1.270" data-track-index="9" style=""><span class="w">uma</span> <span class="w"><span class="k">borracharia</span>.</span></div>
+<div id="c17" class="clip cap" data-start="20.960" data-duration="1.200" data-track-index="9" style=""><span class="w">Ali,</span> <span class="w">cada</span> <span class="w">venda</span></div>
+<div id="c18" class="clip cap" data-start="22.160" data-duration="1.200" data-track-index="9" style=""><span class="w">é</span> <span class="w">uma</span> <span class="w"><span class="k">conversa</span>.</span></div>
+<div id="c19" class="clip cap" data-start="23.360" data-duration="0.800" data-track-index="9" style=""><span class="w">Mas</span> <span class="w">uma</span> <span class="w">loja</span></div>
+<div id="c20" class="clip cap" data-start="24.160" data-duration="1.030" data-track-index="9" style=""><span class="w">tem</span> <span class="w"><span class="k">limite</span>.</span></div>
+<div id="c21" class="clip cap" data-start="25.120" data-duration="1.080" data-track-index="9" style=""><span class="w">Viver</span> <span class="w">da</span> <span class="w">lojinha,</span></div>
+<div id="c22" class="clip cap" data-start="26.200" data-duration="0.813" data-track-index="9" style=""><span class="w">diz</span> <span class="w">Seabra,</span></div>
+<div id="c23" class="clip cap" data-start="27.013" data-duration="1.280" data-track-index="9" style=""><span class="w">não</span> <span class="w">era</span> <span class="w"><span class="k">sustentável</span>.</span></div>
+<div id="c24" class="clip cap" data-start="28.293" data-duration="1.217" data-track-index="9" style=""><span class="w">Faltava</span> <span class="w"><span class="k">escala</span>.</span></div>
+<div id="c25" class="clip cap" data-start="29.880" data-duration="0.450" data-track-index="9" style=""><span class="w">E</span> <span class="w">aqui</span></div>
+<div id="c26" class="clip cap" data-start="30.330" data-duration="1.310" data-track-index="9" style=""><span class="w">a</span> <span class="w">história</span> <span class="w"><span class="k">vira</span>.</span></div>
+<div id="c27" class="clip cap" data-start="31.980" data-duration="1.087" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">1974</span>,</span></div>
+<div id="c28" class="clip cap" data-start="33.067" data-duration="1.600" data-track-index="9" style=""><span class="w">a</span> <span class="w">Natura</span> <span class="w"><span class="k">fecha</span></span> <span class="w"><span class="k">a</span></span> <span class="w"><span class="k">loja</span>.</span></div>
+<div id="c29" class="clip cap" data-start="34.667" data-duration="0.613" data-track-index="9" style=""><span class="w">E</span> <span class="w">vai</span> <span class="w">bater</span></div>
+<div id="c30" class="clip cap" data-start="35.280" data-duration="1.510" data-track-index="9" style=""><span class="w">na</span> <span class="w"><span class="k">porta</span></span> <span class="w"><span class="k">das</span></span> <span class="w"><span class="k">casas</span>.</span></div>
+<div id="c31" class="clip cap" data-start="36.680" data-duration="0.920" data-track-index="9" style=""><span class="w"><span class="k">Venda</span></span> <span class="w"><span class="k">direta</span>,</span></div>
+<div id="c32" class="clip cap" data-start="37.600" data-duration="0.870" data-track-index="9" style=""><span class="w">como</span> <span class="w">a</span> <span class="w">Avon.</span></div>
+<div id="c33" class="clip cap" data-start="38.360" data-duration="1.040" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">2009</span>,</span></div>
+<div id="c34" class="clip cap" data-start="39.400" data-duration="1.080" data-track-index="9" style=""><span class="w">já</span> <span class="w">são</span> <span class="w"><span class="k">1</span></span> <span class="w"><span class="k">milhão</span></span></div>
+<div id="c35" class="clip cap" data-start="40.480" data-duration="1.190" data-track-index="9" style=""><span class="w">de</span> <span class="w">consultoras.</span></div>
+<div id="c36" class="clip cap" data-start="41.600" data-duration="1.067" data-track-index="9" style=""><span class="w">Em</span> <span class="w"><span class="k">2020</span>,</span></div>
+<div id="c37" class="clip cap" data-start="42.667" data-duration="0.933" data-track-index="9" style=""><span class="w">a</span> <span class="w">Natura</span> <span class="w">conclui</span></div>
+<div id="c38" class="clip cap" data-start="43.600" data-duration="1.040" data-track-index="9" style=""><span class="w">a</span> <span class="w">compra</span> <span class="w">da</span> <span class="w"><span class="k">Avon</span>,</span></div>
+<div id="c39" class="clip cap" data-start="44.640" data-duration="0.640" data-track-index="9" style=""><span class="w">por</span> <span class="w">cerca</span> <span class="w">de</span></div>
+<div id="c40" class="clip cap" data-start="45.280" data-duration="2.070" data-track-index="9" style=""><span class="w"><span class="k">US$</span></span> <span class="w"><span class="k">2</span></span> <span class="w"><span class="k">bilhões</span>.</span></div>
+<div id="c41" class="clip cap" data-start="47.240" data-duration="1.400" data-track-index="9" style=""><span class="w">Nasce</span> <span class="w">o</span> <span class="w"><span class="k">4º</span></span> <span class="w"><span class="k">maior</span></span></div>
+<div id="c42" class="clip cap" data-start="48.640" data-duration="0.960" data-track-index="9" style=""><span class="w">grupo</span> <span class="w">de</span> <span class="w">beleza</span></div>
+<div id="c43" class="clip cap" data-start="49.600" data-duration="1.030" data-track-index="9" style=""><span class="w">do</span> <span class="w">mundo.</span></div>
+<div id="c44" class="clip cap" data-start="50.550" data-duration="1.370" data-track-index="9" style=""><span class="w">Crescer,</span> <span class="w">às</span> <span class="w">vezes,</span></div>
+<div id="c45" class="clip cap" data-start="51.920" data-duration="1.560" data-track-index="9" style=""><span class="w">é</span> <span class="w">sair</span> <span class="w">da</span> <span class="w"><span class="k">vitrine</span>.</span></div>
+<div id="c46" class="clip cap" data-start="53.480" data-duration="0.720" data-track-index="9" style=""><span class="w">Você</span> <span class="w">fecharia</span></div>
+<div id="c47" class="clip cap" data-start="54.200" data-duration="1.070" data-track-index="9" style=""><span class="w">a</span> <span class="w">sua</span> <span class="w"><span class="k">loja</span>?</span></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const TOTAL = 56.920;
+tl.fromTo("#progfill",{scaleX:0},{scaleX:1,duration:55.320,ease:"none"},0);
+tl.fromTo("#grain",{backgroundPosition:"0px 0px"},{backgroundPosition:"737845px 521183px",duration:TOTAL,ease:"steps(853)"},0);
+// cena 1
+tl.fromTo("#a-cam",{scale:1.0},{scale:1.06,duration:4.506,ease:"none"},0.000);tl.fromTo("#a-t2",{scale:1},{scale:1.06,duration:.18,ease:"power2.out"},1.230);tl.to("#a-t2",{scale:1,duration:.3,ease:"power2.inOut"},1.430);tl.fromTo("#a-card",{rotate:0},{rotate:2,duration:.25,ease:"power2.out"},2.120);
+// cena 2
+tl.fromTo("#b-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},4.506);tl.fromTo("#b-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},4.506);tl.fromTo("#b-cam",{scale:1.0},{scale:1.06,duration:4.194,ease:"none"},4.506);tl.fromTo("#b-t",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},4.606);tl.set(["#b-t2"],{opacity:0},0);tl.fromTo("#b-t2",{opacity:0,scale:1.25},{opacity:1,scale:1,duration:.35,ease:"expo.out"},6.250);tl.fromTo("#b-card",{y:280,opacity:0,rotate:7},{y:0,opacity:1,rotate:0,duration:.6,ease:"expo.out"},7.340);
+// cena 3
+tl.fromTo("#c-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},8.700);tl.fromTo("#c-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},8.700);tl.fromTo("#c-cam",{scale:1.0},{scale:1.06,duration:4.900,ease:"none"},8.700);tl.set("#c9",{opacity:1},13.600);tl.set("#c9-i",{transformOrigin:"0 0",x:-54,y:-96,scale:1.0},13.600);tl.to("#c9-i",{x:-102,y:-66,scale:1.08,duration:1.820,ease:"power2.out"},13.600);tl.fromTo("#c-tg",{opacity:0},{opacity:1,duration:0.4},8.800);(function(){var o={v:1960};tl.to(o,{v:1969,duration:1.3,ease:"power2.out",onUpdate:function(){document.getElementById("c-yn").textContent=Math.round(o.v).toString();}},8.750);})();tl.fromTo("#c-n .l",{opacity:0,y:24},{opacity:1,y:0,duration:.3,stagger:.04,ease:"expo.out"},10.630);tl.set(["#c-s"],{opacity:0},0);tl.fromTo("#c-s",{opacity:0},{opacity:0.95,duration:0.4},12.760);
+// cena 4
+tl.fromTo("#d-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},15.420);tl.fromTo("#d-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},15.420);tl.fromTo("#d-cam",{scale:1.0},{scale:1.06,duration:4.900,ease:"none"},15.420);tl.set("#d9",{opacity:1},20.320);tl.set("#d9-i",{transformOrigin:"0 0",x:-54,y:-96,scale:1.0},20.320);tl.to("#d9-i",{x:-102,y:-66,scale:1.08,duration:0.540,ease:"power2.out"},20.320);tl.fromTo("#d-w",{x:140},{x:0,duration:.5,ease:"expo.out"},15.420);tl.fromTo("#d-y",{opacity:0},{opacity:1,duration:0.4},15.470);tl.set(["#d-t","#d-s","#d-n"],{opacity:0},0);tl.fromTo("#d-t",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},17.300);tl.fromTo("#d-s",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},19.520);tl.fromTo("#d-n",{opacity:0},{opacity:0.95,duration:0.4},19.720);
+// cena 5
+tl.fromTo("#e-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},20.860);tl.fromTo("#e-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},20.860);tl.fromTo("#e-cam",{scale:1.0},{scale:1.06,duration:4.160,ease:"none"},20.860);tl.fromTo("#e-w",{x:700,filter:"blur(26px)"},{x:0,filter:"blur(0px)",duration:.35,ease:"expo.out"},20.860);tl.fromTo("#e-t",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},20.960);tl.set(["#e-t2","#e-q1","#e-q2"],{opacity:0},0);tl.fromTo("#e-t2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},22.320);tl.to("#e-t",{opacity:0,y:-30,duration:.22,ease:"power3.in"},23.060);tl.to("#e-t2",{opacity:0,y:-30,duration:.22,ease:"power3.in"},23.060);tl.fromTo("#e-q1",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},23.310);tl.fromTo("#e-q2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},24.060);
+// cena 6
+tl.fromTo("#f-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},25.020);tl.fromTo("#f-cam",{scale:1.0},{scale:1.06,duration:4.760,ease:"none"},25.020);tl.fromTo("#f-card",{y:240,opacity:0,rotate:6},{y:0,opacity:1,rotate:0,duration:.55,ease:"expo.out"},25.120);tl.set(["#f-t"],{opacity:0},0);tl.fromTo("#f-t",{scale:1.8,opacity:0},{scale:1,opacity:1,duration:.22,ease:"power4.out"},28.193);
+// cena 7
+tl.fromTo("#i-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},29.780);tl.fromTo("#i-cam",{scale:1.0},{scale:1.1,duration:2.100,ease:"none"},29.780);tl.fromTo("#i-t",{opacity:0,scale:1.2},{opacity:1,scale:1,duration:.35,ease:"expo.out"},29.800);tl.set(["#i-t2"],{opacity:0},0);tl.fromTo("#i-t2",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},30.290);tl.fromTo("#i-card",{y:200,opacity:0},{y:0,opacity:1,duration:.5,ease:"expo.out"},30.130);
+// cena 8
+tl.fromTo("#j-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},31.880);tl.fromTo("#j-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},31.880);tl.fromTo("#j-cam",{scale:1.0},{scale:1.06,duration:4.700,ease:"none"},31.880);tl.set(["#j-y","#j-s"],{opacity:0},0);tl.fromTo("#j-y",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},31.980);tl.fromTo("#j-card",{y:200,opacity:0},{y:0,opacity:1,duration:.4,ease:"expo.out"},32.030);tl.to("#j-red",{scaleX:0,duration:.45,ease:"power3.inOut"},33.300);tl.to("#j-card",{scale:1.06,duration:.2,ease:"power2.out"},33.700);tl.to("#j-card",{scale:1,duration:.3,ease:"power2.inOut"},33.900);tl.fromTo("#j-s",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},34.780);
+// cena 9
+tl.fromTo("#k-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},36.580);tl.fromTo("#k-cam",{scale:1.0},{scale:1.06,duration:1.680,ease:"none"},36.580);tl.fromTo("#k-t",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},36.600);tl.set(["#k-s"],{opacity:0},0);tl.fromTo("#k-s",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},37.400);
+// cena 10
+tl.fromTo("#l-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},38.260);tl.fromTo("#l-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},38.260);tl.fromTo("#l-cam",{scale:1.0},{scale:1.06,duration:3.240,ease:"none"},38.260);tl.fromTo("#l-tg",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},38.310);tl.set(["#l-v","#l-s","#l-nt"],{opacity:0},0);tl.fromTo("#l-v",{opacity:0},{opacity:1,duration:0.2},39.080);(function(){var o={v:0};tl.to(o,{v:1000000,duration:1.1,ease:"power2.out",onUpdate:function(){document.getElementById("l-n").textContent=Math.round(o.v).toLocaleString('pt-BR');}},39.130);})();tl.fromTo("#l-s",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},40.280);tl.fromTo("#l-nt",{opacity:0},{opacity:0.95,duration:0.4},40.180);
+// cena 11
+tl.fromTo("#m-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},41.500);tl.fromTo("#m-lk",{opacity:.9,x:-60},{opacity:0,x:60,duration:.9,ease:"power2.out"},41.500);tl.fromTo("#m-cam",{scale:1.0},{scale:1.06,duration:4.900,ease:"none"},41.500);tl.set("#m9",{opacity:1},46.400);tl.set("#m9-i",{transformOrigin:"0 0",x:-54,y:-96,scale:1.0},46.400);tl.to("#m9-i",{x:-102,y:-66,scale:1.08,duration:0.740,ease:"power2.out"},46.400);tl.fromTo("#m-tg",{opacity:0},{opacity:1,duration:0.4},41.600);tl.set(["#m-t","#m-t2","#m-v","#m-s"],{opacity:0},0);tl.fromTo("#m-t",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},42.860);tl.fromTo("#m-t2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},44.050);tl.fromTo("#m-v",{opacity:0},{opacity:1,duration:0.2},45.030);(function(){var o={v:0};tl.to(o,{v:2,duration:0.6,ease:"power2.out",onUpdate:function(){document.getElementById("m-n").textContent=Math.round(o.v).toLocaleString('pt-BR');}},45.080);})();tl.fromTo("#m-s",{opacity:0},{opacity:0.95,duration:0.4},45.780);
+// cena 12
+tl.fromTo("#n-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},47.140);tl.fromTo("#n-cam",{scale:1.0},{scale:1.06,duration:3.310,ease:"none"},47.140);tl.fromTo("#n-t",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},47.190);tl.set(["#n-v","#n-s","#n-nt"],{opacity:0},0);tl.fromTo("#n-v",{scale:1.8,opacity:0},{scale:1,opacity:1,duration:.22,ease:"power4.out"},47.660);tl.fromTo("#n-s",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},48.340);tl.fromTo("#n-nt",{opacity:0},{opacity:0.95,duration:0.4},48.060);
+// cena 13
+tl.fromTo("#o-fl",{opacity:.5},{opacity:0,duration:.18,ease:"power2.out"},50.450);tl.fromTo("#o-cam",{scale:1.0},{scale:1.06,duration:4.900,ease:"none"},50.450);tl.set("#o9",{opacity:1},55.350);tl.set("#o9-i",{transformOrigin:"0 0",x:-54,y:-96,scale:1.0},55.350);tl.to("#o9-i",{x:-102,y:-66,scale:1.08,duration:1.570,ease:"power2.out"},55.350);tl.set(["#o-q2","#o-p1","#o-p2"],{opacity:0},0);tl.fromTo("#o-q1",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},50.500);tl.fromTo("#o-q2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},52.220);tl.to("#o-q1",{opacity:0,y:-30,duration:.22,ease:"power3.in"},53.130);tl.to("#o-q2",{opacity:0,y:-30,duration:.22,ease:"power3.in"},53.130);tl.fromTo("#o-p1",{opacity:0,y:26,filter:"blur(12px)"},{opacity:1,y:0,filter:"blur(0px)",duration:0.45,ease:"expo.out"},53.380);tl.fromTo("#o-p2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.35,ease:"expo.out"},54.120);tl.to("#o-b",{opacity:.8,duration:.6},54.520);
+tl.fromTo("#c1 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},0.075);
+tl.fromTo("#c2 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},1.920);
+tl.fromTo("#c3 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},2.680);
+tl.fromTo("#c4 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},4.606);
+tl.fromTo("#c5 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},5.600);
+tl.fromTo("#c6 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},7.013);
+tl.fromTo("#c7 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},8.800);
+tl.fromTo("#c8 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},10.880);
+tl.fromTo("#c9 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},11.707);
+tl.fromTo("#c10 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},12.960);
+tl.fromTo("#c11 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},13.800);
+tl.fromTo("#c12 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},15.520);
+tl.fromTo("#c13 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},16.400);
+tl.fromTo("#c14 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},17.240);
+tl.fromTo("#c15 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},18.600);
+tl.fromTo("#c16 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},19.680);
+tl.fromTo("#c17 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},20.960);
+tl.fromTo("#c18 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},22.160);
+tl.fromTo("#c19 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},23.360);
+tl.fromTo("#c20 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},24.160);
+tl.fromTo("#c21 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},25.120);
+tl.fromTo("#c22 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},26.200);
+tl.fromTo("#c23 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},27.013);
+tl.fromTo("#c24 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},28.293);
+tl.fromTo("#c25 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},29.880);
+tl.fromTo("#c26 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},30.330);
+tl.fromTo("#c27 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},31.980);
+tl.fromTo("#c28 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},33.067);
+tl.fromTo("#c29 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},34.667);
+tl.fromTo("#c30 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},35.280);
+tl.fromTo("#c31 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},36.680);
+tl.fromTo("#c32 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},37.600);
+tl.fromTo("#c33 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},38.360);
+tl.fromTo("#c34 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},39.400);
+tl.fromTo("#c35 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},40.480);
+tl.fromTo("#c36 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},41.600);
+tl.fromTo("#c37 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},42.667);
+tl.fromTo("#c38 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},43.600);
+tl.fromTo("#c39 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},44.640);
+tl.fromTo("#c40 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},45.280);
+tl.fromTo("#c41 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},47.240);
+tl.fromTo("#c42 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},48.640);
+tl.fromTo("#c43 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},49.600);
+tl.fromTo("#c44 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},50.550);
+tl.fromTo("#c45 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},51.920);
+tl.fromTo("#c46 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},53.480);
+tl.fromTo("#c47 .w",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13,stagger:.06,ease:"power2.out"},54.200);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
