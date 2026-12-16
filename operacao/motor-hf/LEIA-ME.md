@@ -70,3 +70,5 @@ O Tiago aprovou o GPT Image 2.6 e pediu que as imagens "saiam no vídeo com essa
 
 **Render longo (aprendido no EP19, 11/12/2026):** com 14 clipes o render "looks" leva ≈ 11 min, mais que o limite de 10 min de uma chamada de shell. Em segundo plano comum o HyperFrames se cancela (`render_cancelled_parent_exited`). Use:
 `setsid bash -c "DO_NOT_TRACK=1 HYPERFRAMES_RENDER_DETACHED=1 ~/.npm/_npx/<hash>/node_modules/.bin/hyperframes render --quality looks -o ../video_mudo.mp4 > /tmp/render.log 2>&1; echo EXIT \$? >> /tmp/render.log" < /dev/null > /dev/null 2>&1 & disown` e acompanhe o log até aparecer `EXIT 0`.
+
+**Ajustes do EP24 (16/12/2026), ver `episodios/2026-12-16_encol/producao/cenas_hf.py`:** (1) base do quadro mais clara (`.shade`, `#vig` e `#capband` sobrescritos no CSS do episódio): a sombra antiga escondia a ação na metade de baixo; (2) falas acima de 4,9 s continuam no último quadro do próprio clipe (`img/<nome>_fim.jpg`), sem salto de luz; (3) `mk_timing.py` recua o fim das falas que antecedem uma pausa inserida, para a legenda não invadir a fala seguinte.

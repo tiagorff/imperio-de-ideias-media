@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 15/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 16/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -35,12 +35,12 @@ Atualizado em 15/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 10 | Nokia: de fábrica de papel a rainha dos celulares — e a queda | Finlândia, 1865–2013 | D, C | Papel, borracha, cabos, celulares | 8,6 | Alta | PUBLICADO 02/12 (EP10) |
 | 11 | Coca-Cola: Asa Candler compra a fórmula por uma pechincha | EUA, 1888–1891 | J, D | A compra mais barata da história do refrigerante | 8,3 | Alta | PUBLICADO (12/12, EP20) |
 | 12 | Havaianas: da sandália popular ao ícone da moda | Brasil, 1962–1990s | D, I | O "chinelo de pobre" que virou desejo graças a um truque dos surfistas | 8,6 | Alta | AGENDADO 25/11 17h (EP03, Buffer IG + TikTok) |
-| 13 | Lamborghini x Ferrari: o fabricante de tratores que desafiou Enzo | Itália, 1963 | E | O insulto que virou carro (relato do próprio Ferruccio, contestado) | 8,3 | Alta (o diálogo é só relato atribuído) | AGENDADO 15/12 17h (EP23, Buffer IG + TikTok) |
+| 13 | Lamborghini x Ferrari: o fabricante de tratores que desafiou Enzo | Itália, 1963 | E | O insulto que virou carro (relato do próprio Ferruccio, contestado) | 8,3 | Alta (o diálogo é só relato atribuído) | PUBLICADO 15/12 (EP23) |
 | 14 | LEGO: incêndios na oficina e a crise de 2003–2004 | Dinamarca, 1932–2004 | D, C | A empresa que quase quebrou duas vezes | 8,5 | Alta | PUBLICADO 07/12 (EP15) |
 | 15 | Jacob Fugger, o banqueiro que financiava imperadores | Alemanha, séc. XVI | G, J | O homem que comprou uma eleição imperial | 8,0 | A verificar | IDEIA (17/12) |
 | 16 | Companhia Holandesa das Índias Orientais e as primeiras ações | Holanda, 1602–1799 | G, F | A ação que não podia ser sacada criou o comércio de ações | 8,2 | Alta | PUBLICADO 08/12 (EP16) |
 | 17 | Varig: ascensão e queda da maior aérea brasileira | Brasil, 1927–2010 | C, I | Arrematada por US$ 24 mi; 8 meses depois a Gol paga mais de 10× | 8,4 | Alta | PUBLICADO 09/12 (EP17) |
-| 18 | Encol: a maior construtora do país que quebrou | Brasil, 1990s | C, I | Milhares de imóveis inacabados | 8,0 | A verificar | IDEIA (16/12) |
+| 18 | Encol: a maior construtora do país que quebrou | Brasil, 1990s | C, I | A "bicicleta": o dinheiro do prédio novo pagava o velho | 8,0 | Alta | AGENDADO 16/12 17h (EP24, Buffer IG + TikTok) |
 | 19 | Sakichi Toyoda: do tear automático à Toyota | Japão, 1890s–1930s | B, F | O tear que financiou os carros | 8,2 | Alta | PUBLICADO 14/12 (EP22) |
 | 20 | Henry Ford fracassou antes de dar certo | EUA, 1899–1903 | A, C | Duas empresas antes da Ford Motor | 8,3 | Alta | PUBLICADO 11/12 (EP19) |
 | 21 | Ingvar Kamprad: a IKEA começou com fósforos e canetas | Suécia, 1943– | B | Um adolescente vendendo pelo correio | 8,1 | A verificar | IDEIA (20/12) |
@@ -263,6 +263,6 @@ Ver `claude/operacao-pipeline.md` (pipeline 100% na nuvem: ElevenLabs → render
 
 ## Ficha do EP23 — Lamborghini x Ferrari: o insulto que virou carro
 
-- **Status:** AGENDADO para 15/12/2026 às 17h00 via Buffer — Instagram Reel (post 6b2178b3905097f712a6937f) e TikTok (post 6b2178b4fa8d7040bdd4844e), capa `thumbnailOffset` 100. Arquivos: `episodios/2026-12-15_lamborghini/` (fontes, créditos e decisões em `fontes.md`). Commit 54d73f0. MODO FILME v2, voz Adam Borges a 1,03×, flow ElevenLabs `1HtppHb6WOlp68bpXgbN`, ≈ 52.400 créditos, excedente US$ 0.
+- **Status:** PUBLICADO em 15/12/2026 (Instagram às 17h02: https://www.instagram.com/reel/Dg-1vQ3NiOz/ ; TikTok às 17h02: https://tiktok.com/@tiagobtc/video/7719623372761763092) via Buffer — Instagram Reel (post 6b2178b3905097f712a6937f) e TikTok (post 6b2178b4fa8d7040bdd4844e), capa `thumbnailOffset` 100. Arquivos: `episodios/2026-12-15_lamborghini/` (fontes, créditos e decisões em `fontes.md`). Commit 54d73f0. MODO FILME v2, voz Adam Borges a 1,03×, flow ElevenLabs `1HtppHb6WOlp68bpXgbN`, ≈ 52.400 créditos, excedente US$ 0.
 - **Integridade:** a conversa com Enzo só existe no relato de Ferruccio e é contestada; ressalva na narração, na tela e na legenda.
 - **Notas técnicas:** render destacado 9 min 18 s; CRF 23 = 30,7 MB, −14,1 LUFS, música ~25 dB abaixo da voz. O `create_post` do Buffer agora pede o vídeo por id: chamar antes `upload_asset` com a URL raw do GitHub. Ficha completa no Project.

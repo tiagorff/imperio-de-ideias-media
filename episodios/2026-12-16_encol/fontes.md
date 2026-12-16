@@ -2,7 +2,7 @@
 
 **Motor:** HyperFrames 0.9.104, MODO FILME v2 (13 imagens GPT Image 2.6 `gpt-image-2.6-sunburst` 9:16 2K high + 13 clipes Kling 2.6 Pro de 5 s). Voz Adam Borges (`ZqE9vIHPcrC35dZv0Svu`, `eleven_v4`), uma geração, 1,02×.
 **Flow ElevenLabs:** `ls32AvpEXkZXLvarUPss` (narração, Scribe, imagens e clipes).
-**Créditos ElevenLabs:** voz 998 + Scribe 208 + 13 imagens × 454 (5.904) + 13 clipes × 3.500 (45.498) ≈ **52.600**. Excedente: US$ 0 (antes: 507.213 de 33.010.000 usados).
+**Créditos ElevenLabs:** voz 998 + 13 imagens × 454 (5.904) + 13 clipes × 3.500 (45.498) = **52.400** (o Scribe informou 208, não debitados). Excedente: US$ 0 (antes: 507.213 de 33.010.000 usados).
 
 ## Fontes
 - [EM] Estado de Minas, 05/02/2026: https://www.em.com.br/emfoco/2026-02-05/mais-de-42-mil-compradores-sem-imoveis-o-caso-do-maior-golpe-do-pais-e-o-colapso-que-mudou-o-setor-imobiliario/
