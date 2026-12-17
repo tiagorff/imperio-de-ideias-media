@@ -2,7 +2,7 @@
 
 **Motor:** HyperFrames 0.9.104, MODO FILME v2 (13 imagens GPT Image 2.6 `gpt-image-2.6-sunburst` 9:16 2K high + 13 clipes Kling 2.6 Pro de 5 s). Voz Adam Borges (`ZqE9vIHPcrC35dZv0Svu`, `eleven_v4`), uma geração, sem aceleração.
 **Flow ElevenLabs:** `5JPlpFEsbVNz71GBn5VQ` (narração, Scribe, imagens e clipes).
-**Créditos ElevenLabs:** voz 1.028 + 16 imagens × 454 (13 + 3 refeitas) + 13 clipes × 3.500 = **≈ 53.790**. Excedente: US$ 0 (antes: 662.321 de 33.010.000 usados).
+**Créditos ElevenLabs:** voz 1.028 + 16 imagens × 454 (13 + 3 refeitas) + 13 clipes × 3.500 = **53.792** (debitados). Excedente: US$ 0 (antes: 662.321 de 33.010.000 usados).
 
 ## Fontes
 - [MUS] Landesmuseum Württemberg / museum-digital (moeda papal de Fugger): https://bawue.museum-digital.de/pdf/object/10933.pdf?lang=en
