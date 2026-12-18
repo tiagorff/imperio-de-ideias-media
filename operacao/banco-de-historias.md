@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 17/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 18/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -37,7 +37,7 @@ Atualizado em 17/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 12 | Havaianas: da sandália popular ao ícone da moda | Brasil, 1962–1990s | D, I | O "chinelo de pobre" que virou desejo graças a um truque dos surfistas | 8,6 | Alta | AGENDADO 25/11 17h (EP03, Buffer IG + TikTok) |
 | 13 | Lamborghini x Ferrari: o fabricante de tratores que desafiou Enzo | Itália, 1963 | E | O insulto que virou carro (relato do próprio Ferruccio, contestado) | 8,3 | Alta (o diálogo é só relato atribuído) | PUBLICADO 15/12 (EP23) |
 | 14 | LEGO: incêndios na oficina e a crise de 2003–2004 | Dinamarca, 1932–2004 | D, C | A empresa que quase quebrou duas vezes | 8,5 | Alta | PUBLICADO 07/12 (EP15) |
-| 15 | Jacob Fugger, o banqueiro que financiava imperadores | Alemanha, séc. XVI | G, J | O homem que comprou uma eleição imperial | 8,0 | Alta | AGENDADO 17/12 17h (EP25, Buffer IG + TikTok) |
+| 15 | Jacob Fugger, o banqueiro que financiava imperadores | Alemanha, séc. XVI | G, J | O homem que comprou uma eleição imperial | 8,0 | Alta | PUBLICADO 17/12 (EP25) |
 | 16 | Companhia Holandesa das Índias Orientais e as primeiras ações | Holanda, 1602–1799 | G, F | A ação que não podia ser sacada criou o comércio de ações | 8,2 | Alta | PUBLICADO 08/12 (EP16) |
 | 17 | Varig: ascensão e queda da maior aérea brasileira | Brasil, 1927–2010 | C, I | Arrematada por US$ 24 mi; 8 meses depois a Gol paga mais de 10× | 8,4 | Alta | PUBLICADO 09/12 (EP17) |
 | 18 | Encol: a maior construtora do país que quebrou | Brasil, 1990s | C, I | A "bicicleta": o dinheiro do prédio novo pagava o velho | 8,0 | Alta | PUBLICADO 16/12 (EP24) |
@@ -51,7 +51,7 @@ Atualizado em 17/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 26 | Milton Hershey faliu antes do chocolate | EUA, 1880s–1900s | A, C | Falências em série antes do império | 8,1 | A verificar | IDEIA (24/12) |
 | 27 | Garantia, Brahma e a origem do grupo de Lemann | Brasil, 1971–1999 | I, J | Um banco que comprou uma cervejaria | 8,0 | A verificar | IDEIA (19/12) |
 | 28 | Theranos: a startup de US$ 9 bi que não funcionava | EUA, 2003–2018 | C | Uma promessa sem tecnologia | 8,0 | Alta | PUBLICADO 06/12 (EP14) |
-| 29 | Sony Walkman: o produto que ninguém pediu | Japão, 1979 | F | Um gravador sem botão de gravar | 8,0 | A verificar | IDEIA (18/12) |
+| 29 | Sony Walkman: o produto que ninguém pediu | Japão, 1979 | F | Um gravador sem botão de gravar | 8,0 | Alta | AGENDADO 18/12 17h (EP26, Buffer IG + TikTok) |
 | 30 | Swatch salva a relojoaria suíça | Suíça, 1983 | D | O relógio de plástico contra o quartzo japonês | 7,9 | A verificar | IDEIA (28/12) |
 
 Temas adicionais do calendário (fora do banco original): Fordlândia (30/11 — PUBLICADO, EP08, confiança Alta), Airbnb e o cereal (10/12 — PUBLICADO, EP18, confiança Alta), Natura (13/12 — PUBLICADO, EP21, confiança Alta), Bauducco (23/12), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
@@ -278,7 +278,16 @@ Ver `claude/operacao-pipeline.md` (pipeline 100% na nuvem: ElevenLabs → render
 
 ## Ficha do EP25 — Jakob Fugger: o banqueiro que cobrou o imperador
 
-- **Status:** AGENDADO para 17/12/2026 às 17h00 via Buffer — Instagram Reel (post 6b241a9bf3cc4cb5c3ad8ffa) e TikTok (post 6b241a9c917ccef3f2e47404, título "Vaticano: o banqueiro por trás da Guarda Suíça"), capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos em `episodios/2026-12-17_fugger/`. Commit 9e4717f. MODO FILME v2 (13 imagens GPT Image 2.6 + 13 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `5JPlpFEsbVNz71GBn5VQ`.
+- **Status:** PUBLICADO em 17/12/2026 (Instagram às 17h03: https://www.instagram.com/reel/DhD_VMSiPZS/ ; TikTok às 17h03: https://tiktok.com/@tiagobtc/video/7720365439561272597) via Buffer — Instagram Reel (post 6b241a9bf3cc4cb5c3ad8ffa) e TikTok (post 6b241a9c917ccef3f2e47404, título "Vaticano: o banqueiro por trás da Guarda Suíça"), capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos em `episodios/2026-12-17_fugger/`. Commit 9e4717f. MODO FILME v2 (13 imagens GPT Image 2.6 + 13 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `5JPlpFEsbVNz71GBn5VQ`.
 - **Âncora de marca:** Vaticano (Fugger financiou o recrutamento da Guarda Suíça em 1505/06). Loop: a frase da carta de 1523, tarjada, revelada aos ~66%.
 - **Fontes e decisões de integridade:** ver `episodios/2026-12-17_fugger/fontes.md`.
 - **Notas técnicas:** 53.792 créditos ElevenLabs debitados (voz 1.028 + 16 × 454 + 13 × 3.500); excedente US$ 0. Três imagens refeitas antes de animar (cúpula de São Pedro em 1506, imperador com a cabeça fundida no escuro, torre de mina na janela). Render "looks" ≈ 8,5 min. Música com `volume=0.28` (≈ 20 dB abaixo da voz). CRF 21 = 64 MB → CRF 23 = 38,6 MB, −13,9 LUFS. Execução ≈ 35 min.
+
+## Ficha do EP26 — Sony Walkman: o toca-fitas que não gravava
+
+- **Status:** AGENDADO para 18/12/2026 às 17h00 via Buffer — Instagram Reel (post 6b2569e9b0080467bdbb38d4) e TikTok (post 6b2569eaa836adf36facee41, título "Walkman: o aparelho da Sony que não gravava"), vídeo = asset Buffer 6b2569d96cfe235932e3d00c, capa = quadro aos 0,1 s (`thumbnailOffset` 100: SONY + WALKMAN + "NÃO GRAVAVA" sobre o toca-fitas azul e prata, Tóquio à noite). Arquivos: `episodios/2026-12-18_walkman/` (video.mp4, capa.jpg, legenda.txt, fontes.md, producao/). Commit b42d165. MODO FILME v2 (12 imagens GPT Image 2.6 + 12 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `QXgwlxUc3wX7bC7SDANF`.
+- **Âncora de marca:** "O Walkman da Sony não gravava. E, dentro da Sony, muitos duvidaram dele." (Walkman na 2ª palavra e Sony na 4ª, < 1,2 s); SONY + WALKMAN (225 px) + NÃO GRAVAVA na tela desde o 1º quadro. Loop: "Fora do Japão, até o nome dele foi trocado. Guarde isso." (cartão "O NOME DELE LÁ FORA:" com 2 linhas tarjadas) → pago aos ~66%: SOUNDABOUT (EUA) e STOWAWAY (Inglaterra).
+- **Roteiro (147 palavras, 12 falas, voz 55,5 s sem aceleração + pausas de 0,30 s antes da virada e 0,40 s antes do re-gancho → vídeo 58,1 s):** gancho → loop → Masaru Ibuka, cofundador, quer música no avião → base: o Pressman, gravador de jornalistas → tira a gravação, põe estéreo, ~4 meses → objeções: "quem compraria um toca-fitas que não grava?" → 1979, só 30 mil (contador), 1º mês fraco → virada: em menos de 3 meses, ESGOTADO (laranja) → re-gancho "Agora, o nome" + clímax (tarjas saem) → um nome por país custa caro: WALKMAN no mundo todo → ~200 milhões de toca-fitas (contador) → "Fazer menos pode vender mais." + "Você compraria um aparelho que faz menos?".
+- **Fontes:** Nippon.com (2019), HISTORY.com, IEEE Spectrum (2018), TIME (2009), Sony Taiwan. Detalhes em `fontes.md`.
+- **Decisões de integridade:** gancho do calendário ("os engenheiros acharam estranho") ajustado para "dentro da Sony, muitos duvidaram" (as fontes falam de objeções internas, não só de engenheiros). Fora: preço (¥ 30.000 × ¥ 33.000), frase de Akio Morita sobre se demitir (não confirmada), demonstrações nas ruas de Tóquio (fonte única), 385 milhões e fim da produção em 2010 (não confirmados). ~200 milhões = TIME (acumulado dos toca-fitas); IEEE dá 186 milhões até 1999. Duas saídas de fone só na legenda. Sem bloqueio de reputação.
+- **Notas técnicas:** custo ElevenLabs = 48.394 créditos debitados (voz 946 + 12 × 454 + 12 × 3.500; Scribe 0); excedente US$ 0. Nenhuma imagem ou clipe refeito (rostos só de figurantes genéricos ao fundo; Ibuka só de costas). `check` sem erros na 1ª passada (avisos aceitos como nos anteriores); cartão do clímax ajustado após o snapshot (tarjas cobriam o rótulo do país). Clipes provisórios (imagem parada em MP4) permitiram rodar `check` e `snapshot` enquanto o Kling gerava. Render "looks" destacado ≈ 8 min com 12 vídeos. CRF 23 = 41,0 MB, −13,9 LUFS, música (`volume=0.28`) ≈ 18 dB abaixo da voz. Execução ≈ 25 min até o agendamento.
