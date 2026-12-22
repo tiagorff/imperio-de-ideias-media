@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 21/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 22/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -45,7 +45,7 @@ Atualizado em 21/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 20 | Henry Ford fracassou antes de dar certo | EUA, 1899–1903 | A, C | Duas empresas antes da Ford Motor | 8,3 | Alta | PUBLICADO 11/12 (EP19) |
 | 21 | Ingvar Kamprad: a IKEA começou com fósforos e canetas | Suécia, 1930s–1961 | B | O menino dos fósforos e a mesa que não cabia no carro | 8,1 | Alta | PUBLICADO 20/12 (EP28) |
 | 22 | Xerox PARC: a empresa que tinha a interface gráfica e não usou | EUA, 1973–1979 | J, F | A visita que mudou a computação pessoal | 8,3 | Alta | PUBLICADO 04/12 (EP12) |
-| 23 | Yahoo e as chances de comprar o Google | EUA, 1998–2008 | J, C | O Google escapou duas vezes; o Yahoo acabou vendido por menos | 8,2 | Alta | AGENDADO 21/12 17h (EP29, Buffer IG + TikTok) |
+| 23 | Yahoo e as chances de comprar o Google | EUA, 1998–2008 | J, C | O Google escapou duas vezes; o Yahoo acabou vendido por menos | 8,2 | Alta | PUBLICADO 21/12 (EP29) |
 | 24 | Ray Kroc e os irmãos McDonald | EUA, 1954–1961 | E, J | O vendedor de máquinas de milk-shake | 8,5 | Alta | PUBLICADO 05/12 (EP13) |
 | 25 | Banco Medici: ascensão e colapso | Itália, séc. XV | G | O banco que financiou o Renascimento | 8,0 | A verificar | IDEIA (26/12) |
 | 26 | Milton Hershey faliu antes do chocolate | EUA, 1880s–1900s | A, C | Falências em série antes do império | 8,1 | A verificar | IDEIA (24/12) |
@@ -54,7 +54,7 @@ Atualizado em 21/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, 
 | 29 | Sony Walkman: o produto que ninguém pediu | Japão, 1979 | F | Um gravador sem botão de gravar | 8,0 | Alta | PUBLICADO 18/12 (EP26) |
 | 30 | Swatch salva a relojoaria suíça | Suíça, 1983 | D | O relógio de plástico contra o quartzo japonês | 7,9 | A verificar | IDEIA (28/12) |
 
-Temas adicionais do calendário (fora do banco original): Fordlândia (30/11 — PUBLICADO, EP08, confiança Alta), Airbnb e o cereal (10/12 — PUBLICADO, EP18, confiança Alta), Natura (13/12 — PUBLICADO, EP21, confiança Alta), Bauducco (23/12), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
+Temas adicionais do calendário (fora do banco original): Fordlândia (30/11 — PUBLICADO, EP08, confiança Alta), Airbnb e o cereal (10/12 — PUBLICADO, EP18, confiança Alta), Natura (13/12 — PUBLICADO, EP21, confiança Alta), Bauducco (22/12 — AGENDADO, EP30, confiança Alta), Coca-Cola e o Papai Noel (24/12), O Boticário (26/12), Tupperware e Brownie Wise (28/12), Embraer (30/12), Veuve Clicquot (31/12). Calendário completo em `claude/guia-de-roteiro-e-calendario.md`.
 
 ## Ficha do EP01 — Kodak
 
@@ -319,3 +319,12 @@ Ver `claude/operacao-pipeline.md` (pipeline 100% na nuvem: ElevenLabs → render
 - **Fontes:** Fast Company (2018), TechSpot (2023), EBSCO, Search Engine Land, John Naughton (citação da Wired, 2007), Neowin (2006), comunicado do Yahoo e BetaNews (jun/2000), Entrepreneur, ITPro, Al Jazeera, RCP Mag (14/06/2017). Detalhes em `fontes.md`.
 - **Decisões de integridade:** 1998 = venda ou licença (fontes divergem; dito na tela). 2002 tem versões opostas sobre quem desistiu: o vídeo diz só "não há acordo" e a legenda registra a divergência. US$ 5 bi = estimativa da equipe do Yahoo, segundo a Wired (lida em citação, não no original). US$ 4,48 bi = negócio de internet, sem a fatia do Alibaba. Fora: pico de US$ 125 bi, Excite, conselho de David Filo.
 - **Notas técnicas:** custo ElevenLabs = 49.320 créditos debitados (voz 964 + 14 imagens × 454 + 12 × 3.500; Scribe 0); excedente US$ 0. Duas imagens refeitas antes de animar: pedir pessoas "cropped at the chest/above the shoulders" gerou corpos sem cabeça (pedir a pessoa inteira de costas ou cadeira vazia). No clipe `stanford` os figurantes viravam o rosto: usados os 2,35 s iniciais em câmera lenta. Carimbos centralizados precisam de `position:relative` (com `absolute` saíam para a direita, cortados). `mk_timing.py` agora impede que a legenda invada a fala seguinte. `check` sem erros. Render "looks" ≈ 7 min. CRF 21 = 45,0 MB, −14,2 LUFS, música (`volume=0.28`) ≈ 20 dB abaixo da voz. Execução ≈ 30 min até o agendamento.
+
+## Ficha do EP30 — Bauducco: a dívida e a massa-mãe
+
+- **Status:** AGENDADO para 22/12/2026 às 17h00 via Buffer (IG 6b2aca8a62a275bb1b10710f, TikTok 6b2aca8b411dac8c3430fd24; asset 6b2aca7d00ef63fd66740a88). Arquivos: `episodios/2026-12-22_bauducco/`. Motor HyperFrames, modo filme v2 (13 imagens GPT Image 2.6 + 13 clipes Kling 2.6 Pro). Flow ElevenLabs `NDohsSrTjnqy7lmPU8Om`.
+- **Âncora de marca:** "A Bauducco nasceu de uma dívida que ninguém pagou." (Bauducco na 2ª palavra; BAUDUCCO + "NASCEU DE UMA DÍVIDA" na tela desde o quadro 0; carimbo "NUNCA PAGA" em ~1,8 s; capa = quadro de 2,6 s). Loop: "o segredo dela veio na bagagem" (cartão tarjado) → pago aos 31,8 s: MASSA-MÃE.
+- **Roteiro (152 palavras, 13 falas, voz 54,6 s + pausas de 0,35 s e 0,30 s → vídeo 56,89 s):** gancho → loop → 1948, chegada a SP → veio cobrar máquinas nunca pagas → segundo Luigi, recuperou só parte → Natal sem panetone → 1952, doceria no Brás → re-gancho "a parte curiosa" → clímax: massa-mãe → segundo a empresa, a mesma massa até hoje → anos 60, Guarulhos; Chocottone → +75 mi por ano → moral + pergunta.
+- **Fontes:** Italianismo (2021, cita Luigi à Veja SP 2009), InfoMoney/Estadão (2019), El Cronista (2022), Exame (2026), IstoÉ Dinheiro (2006), Catraca Livre (2026). Ver `fontes.md`.
+- **Decisões de integridade:** tipo de máquina diverge entre as fontes (dito na tela: "varia conforme o relato"); data de chegada da massa diverge (1948 × 1950), sem data no vídeo; "mesma massa até hoje" atribuída à empresa; fora: "maior do mundo" (sem ranking), Visconti (fonte única). Checagem de reputação: nada grave encontrado.
+- **Notas técnicas:** créditos ElevenLabs ≈ 52.372 (voz 970 + 13 × 454 + 13 × 3.500; Scribe 0); excedente US$ 0. Incidente: das 13h55 às ~15h44 todas as gerações do conector ElevenLabs falharam com "Query rejected by admin query settings" (estimate_only funcionava; nada foi cobrado). Render looks ≈ 8 min com 13 clipes; final 26,5 MB, −14,0 LUFS, CRF 21 (preset veryfast).

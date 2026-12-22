@@ -1,6 +1,9 @@
 # EP30 — Bauducco: a dívida e a massa-mãe (22/12/2026)
 
-**Flow ElevenLabs:** `NDohsSrTjnqy7lmPU8Om` (voz Adam Borges `ZqE9vIHPcrC35dZv0Svu`, eleven_v4; imagens `gpt-image-2.6-sunburst` 9:16 2K high).
+**Flow ElevenLabs:** `NDohsSrTjnqy7lmPU8Om` (voz Adam Borges `ZqE9vIHPcrC35dZv0Svu`, eleven_v4; imagens `gpt-image-2.6-sunburst` 9:16 2K high; Scribe; clipes `kling-2.6-pro` 5 s). Os clipes originais ficam guardados no flow.
+**Créditos ElevenLabs:** voz 970 + 13 imagens × 454 (5.902) + 13 clipes × 3.500 (45.500) ≈ **52.372**; Scribe 0; excedente US$ 0. Saldo antes: 32.094.577 (33.010.000 − 915.423).
+**Buffer:** asset 6b2aca7d00ef63fd66740a88; Instagram 6b2aca8a62a275bb1b10710f, TikTok 6b2aca8b411dac8c3430fd24 (22/12 17h00). Capa = quadro de 2,6 s.
+**Incidente:** das 13h55 às ~15h44 toda geração do conector ElevenLabs falhava com "Query rejected by admin query settings" (estimativas funcionavam). Nenhum crédito foi cobrado nas tentativas; o episódio foi feito depois da volta do serviço.
 
 ## Fatos e fontes
 | Fato no vídeo | Fontes |
