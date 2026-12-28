@@ -5,3 +5,4 @@ __pycache__/
 node_modules/
 **/producao/vid/
 **/hf/assets/vid/
+**/producao/png_orig/
