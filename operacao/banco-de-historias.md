@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 29/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 31/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -392,7 +392,13 @@ Ver `claude/operacao-pipeline.md` (pipeline 100% na nuvem: ElevenLabs → render
 
 ## Ficha do EP38 — Veuve Clicquot: a viúva do champanhe
 
-- **Status:** AGENDADO para 30/12/2026 às 17h00 via Buffer — Instagram Reel (post 6b353edd2d966fc1e3bb0ace) e TikTok (post 6b353ee4efeef029ca2ac380, título "Veuve Clicquot: a viúva que mudou o champanhe"), vídeo = asset Buffer 6b353eeed4a4df948b044ff4 (`upload_asset` com a URL raw; posts editados para usar o id), capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos: `episodios/2026-12-30_veuve-clicquot/`. Commit d11f25f. MODO FILME v2 (12 imagens GPT Image 2.6 + 12 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `4zR0xfjzBcmEaO5pPGcx`.
+- **Status:** PUBLICADO em 30/12/2026 (Instagram: https://www.instagram.com/reel/DhldrbFu6mz/ ; TikTok: https://tiktok.com/@tiagobtc/video/7725189566021324052) via Buffer — Instagram Reel (post 6b353edd2d966fc1e3bb0ace) e TikTok (post 6b353ee4efeef029ca2ac380, título "Veuve Clicquot: a viúva que mudou o champanhe"), vídeo = asset Buffer 6b353eeed4a4df948b044ff4 (`upload_asset` com a URL raw; posts editados para usar o id), capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos: `episodios/2026-12-30_veuve-clicquot/`. Commit d11f25f. MODO FILME v2 (12 imagens GPT Image 2.6 + 12 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `4zR0xfjzBcmEaO5pPGcx`.
 - **Âncora de marca:** "Veuve Clicquot quer dizer 'viúva Clicquot'. E essa viúva mudou o champanhe." Loop: "o segredo cabia numa mesa cheia de furos" → pago aos ~68%: MESA DE REMUAGE (1816).
 - **Fontes e decisões de integridade:** ver `episodios/2026-12-30_veuve-clicquot/fontes.md` (Wikipedia ×2, World History Encyclopedia, LVMH, Spokesman-Review).
 - **Notas técnicas:** 48.404 créditos ElevenLabs debitados (voz 956 + 12 × 454 + 12 × 3.500); excedente US$ 0. 2º render para destarjar o clímax antes (≈ 3 s de leitura). Render ≈ 9 min; 24,0 MB (veryfast CRF 21), −14,4 LUFS, música `volume=0.25` ≈ 19 dB abaixo da voz. Ficha completa no Project.
+
+## Ficha do EP39 — Times Square: a festa que nasceu de uma proibição
+
+- **Status:** AGENDADO para 31/12/2026 às 17h00 via Buffer — Instagram Reel (post 6b368ed25ba8f6132393043f) e TikTok (post 6b368ed25ba8f61323930447), vídeo = asset Buffer 6b368ec1a48f01aa3e23be00, capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos em `episodios/2026-12-31_times-square/`. Commit 996eb47. MODO FILME v2 (12 imagens GPT Image 2.6 + 12 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `5f2Yn7skeSZx9PbZ45R0`.
+- **Âncora:** "Times Square: a festa de Ano Novo de Nova York nasceu como propaganda do New York Times." Loop: a bola da meia-noite nasceu de uma proibição (fogos da torre proibidos; bola de 1907). Tema novo: o banco não tinha mais histórias livres. 153 palavras, voz 52,2 s, vídeo 54,84 s.
+- **Fontes e decisões:** ver `fontes.md` do episódio. Custo ElevenLabs = 48.374 créditos; excedente US$ 0. Render ≈ 8 min; 30,5 MB (veryfast CRF 21), −14,0 LUFS, música ≈ 20 dB abaixo da voz. Ficha completa no Project.
