@@ -1,6 +1,6 @@
 # Império de Ideias — Banco de histórias e controle editorial
 
-Atualizado em 31/12/2026. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
+Atualizado em 01/01/2027. Notas de 0 a 10 com os pesos do briefing (gancho 25%, surpresa 20%, conflito 20%, visual 15%, relevância 10%, originalidade 10%). As notas são heurísticas de seleção, não previsões de alcance.
 
 **Regra de confiança:** "Alta" = fatos centrais já checados em 2+ fontes. "A verificar" = história conhecida, mas os números, datas e citações ainda precisam de apuração antes do roteiro. Nenhuma história "A verificar" entra em produção sem passar para "Alta".
 
@@ -399,6 +399,15 @@ Ver `claude/operacao-pipeline.md` (pipeline 100% na nuvem: ElevenLabs → render
 
 ## Ficha do EP39 — Times Square: a festa que nasceu de uma proibição
 
-- **Status:** AGENDADO para 31/12/2026 às 17h00 via Buffer — Instagram Reel (post 6b368ed25ba8f6132393043f) e TikTok (post 6b368ed25ba8f61323930447), vídeo = asset Buffer 6b368ec1a48f01aa3e23be00, capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos em `episodios/2026-12-31_times-square/`. Commit 996eb47. MODO FILME v2 (12 imagens GPT Image 2.6 + 12 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `5f2Yn7skeSZx9PbZ45R0`.
+- **Status:** PUBLICADO em 31/12/2026 (Instagram às 17h02: https://www.instagram.com/reel/DhoCW8BBM40/ ; TikTok às 17h02: https://tiktok.com/@tiagobtc/video/7725560545235062023) via Buffer — Instagram Reel (post 6b368ed25ba8f6132393043f) e TikTok (post 6b368ed25ba8f61323930447), vídeo = asset Buffer 6b368ec1a48f01aa3e23be00, capa = quadro aos 0,1 s (`thumbnailOffset` 100). Arquivos em `episodios/2026-12-31_times-square/`. Commit 996eb47. MODO FILME v2 (12 imagens GPT Image 2.6 + 12 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `5f2Yn7skeSZx9PbZ45R0`.
 - **Âncora:** "Times Square: a festa de Ano Novo de Nova York nasceu como propaganda do New York Times." Loop: a bola da meia-noite nasceu de uma proibição (fogos da torre proibidos; bola de 1907). Tema novo: o banco não tinha mais histórias livres. 153 palavras, voz 52,2 s, vídeo 54,84 s.
 - **Fontes e decisões:** ver `fontes.md` do episódio. Custo ElevenLabs = 48.374 créditos; excedente US$ 0. Render ≈ 8 min; 30,5 MB (veryfast CRF 21), −14,0 LUFS, música ≈ 20 dB abaixo da voz. Ficha completa no Project.
+
+## Ficha do EP40 — Nutella: nasceu porque faltava chocolate
+
+- **Status:** AGENDADO para 01/01/2027 às 17h00 via Buffer — Instagram Reel (post 6b37e095392b2fb2d3ceb14d) e TikTok (post 6b37e0964ded4d9c910e7d03, título "Nutella: nasceu porque faltava chocolate"), vídeo = asset Buffer 6b37e08172f9a1108d019f97, capa = quadro aos 0,1 s (`thumbnailOffset` 100: NUTELLA + "NASCEU PORQUE" + carimbo "FALTAVA CHOCOLATE" sobre o bloco de pasta fatiado). Arquivos em `episodios/2027-01-01_nutella/`. Commit 0001647. MODO FILME v2 (14 imagens GPT Image 2.6 + 14 clipes Kling 2.6 Pro), voz Adam Borges. Flow ElevenLabs `SBaUiSlwjSjJ0dD6Hrfp`.
+- **Categoria/país/época:** F, B — Itália (Alba, Piemonte), 1946–1964. Tema novo (calendário esgotado).
+- **Âncora:** "A Nutella nasceu porque faltava chocolate." (Nutella na 2ª palavra, 0,16 s); NUTELLA a 200 px na tela desde o 1º quadro. Loop: "a primeira versão não vinha em pote" (cartão "A 1ª VERSÃO VINHA COMO:" tarjado) → pago aos ~52%: UM BLOCO / CORTADO COM FACA, EM FATIAS, SOBRE O PÃO. 159 palavras, voz 55,5 s, vídeo 58,17 s.
+- **Fontes:** Nutella (nutella.com, história), Ferrero (ferrero.com, página da Nutella), Il Post (20/04/2024), Gambero Rosso (22/07/2026), EBSCO Research Starters (2024). Detalhes em `fontes.md`.
+- **Decisões de integridade:** fora por fonte única: origem napoleônica do gianduia, papel-alumínio, verão quente que amoleceu a pasta, morte de Pietro em 1949, "160 países" e "1/3 das avelãs". "170 países" atribuído à Ferrero e às marcas do grupo. Sem pote real, sem logotipo, sem rosto real.
+- **Notas técnicas:** custo ElevenLabs = 56.307 créditos (voz 951 + 14 × 454 + 14 × 3.500; Scribe 0); excedente US$ 0; saldo antes 31.562.945. Nenhuma imagem ou clipe refeito. `check` sem erros (uma legenda dividida por largura). Render "looks" destacado ≈ 7 min. CRF 21 (veryfast) = 28,8 MB, −14,3 LUFS, música (`volume=0.28`) ≈ 18 dB abaixo da voz. Execução ≈ 30 min até o agendamento.
